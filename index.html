@@ -16,20 +16,25 @@
 <button class="active" data-view="story">✎ &nbsp; My Story</button><button data-view="episodes">▤ &nbsp; Episodes</button><button data-view="characters">♙ &nbsp; Characters</button><button data-view="board">▦ &nbsp; Storyboard</button><button data-view="preview">▶ &nbsp; Preview</button><button data-view="projects">▣ &nbsp; My Projects</button>
 </nav><div class="side-note"><b>YOUR CREATIVE STUDIO</b><p>Build your story one scene at a time. Your work is saved in this browser.</p></div></aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">Your imagination, your world</div><h1 id="pageTitle">Create your anime</h1><p id="pageSub">Start with a story. Shape it into an episode.</p></div><span class="status">✦ Early preview · Free tools</span></header>
+<header class="top"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="top-copy"><div class="eyebrow">Your imagination, your world</div><h1 id="pageTitle">Create your anime</h1><p id="pageSub">Start with a story. Shape it into an episode.</p></div><span class="status" id="authBadge">✦ Free studio</span></header>
 <section class="view active" id="story">
 <div class="hero"><div class="eyebrow">Story studio</div><h2>Every great anime begins with a story.</h2><p>Bring your original idea. Build characters, split your story into episodes and create a moving storyboard preview.</p></div>
-<div class="grid"><div class="card"><h3>01 · Your story</h3><div class="field"><label>ANIME TITLE</label><input id="title" placeholder="e.g. The Last Celestial"></div><div class="field"><label>STORY / SCRIPT</label><textarea id="storyText" placeholder="Write or paste your original story here. Include the world, the main character and what happens..."></textarea></div><button id="makeEpisodes">Create episode outline →</button></div>
+<div class="grid"><div class="card"><h3>01 · Your story</h3><div class="field"><label>ANIME TITLE</label><input id="title" placeholder="e.g. The Last Celestial"></div><div class="field"><label>STORY / SCRIPT</label><textarea id="storyText" placeholder="Write or paste your original story here. Include the world, the main character and what happens..."></textarea></div><div class="row"><button id="makeEpisodes">Create episode outline →</button><button class="secondary" id="generateAI">✦ Generate with Gemini</button></div><p class="muted small" id="aiStatus">AI generation uses your connected Gemini key through a secure server function.</p></div>
 <div class="card"><h3>02 · Choose your direction</h3><div class="field"><label>VISUAL STYLE</label><select id="style"><option>Japanese anime-inspired</option><option>Chinese cultivation-inspired</option><option>Korean fantasy-inspired</option><option>Cinematic fantasy</option><option>Dark supernatural</option></select></div><div class="field"><label>GENRE</label><select id="genre"><option>Action fantasy</option><option>Supernatural</option><option>Adventure</option><option>Revenge and redemption</option><option>Mystery</option><option>Comedy</option><option>Drama</option></select></div><div class="field"><label>MOOD</label><select id="mood"><option>Epic and intense</option><option>Dark and mysterious</option><option>Emotional</option><option>Hopeful</option><option>Funny and energetic</option></select></div><p class="muted small">This first version creates a local episode outline and storyboard. AI generation can be connected later through a free-quota provider; no paid API is required to use the basic studio.</p></div></div>
 </section>
 <section class="view" id="episodes"><div class="card"><div class="row"><h3>Episode list</h3><button class="secondary" id="addEpisode">＋ Add episode</button></div><div id="episodeList" class="empty">Create an outline from your story to see episodes here.</div></div></section>
 <section class="view" id="characters"><div class="grid"><div class="card"><h3>Character creator</h3><div class="field"><label>CHARACTER NAME</label><input id="charName" placeholder="Character name"></div><div class="field"><label>ROLE</label><select id="charRole"><option>Main character</option><option>Rival</option><option>Friend</option><option>Mentor</option><option>Antagonist</option><option>Supporting character</option></select></div><div class="field"><label>APPEARANCE</label><textarea id="charLook" placeholder="Hair, eyes, build, distinctive features..."></textarea></div><div class="field"><label>OUTFIT</label><input id="charOutfit" placeholder="Describe their clothing and accessories"></div><div class="field"><label>PERSONALITY</label><input id="charPersonality" placeholder="Brave, reserved, witty..."></div><button id="addCharacter">Add character</button></div><div class="card"><h3>Your cast</h3><div id="characterList" class="empty">Your characters will appear here.</div></div></div></section>
 <section class="view" id="board"><div class="card"><div class="row"><h3>Storyboard scenes</h3><button class="secondary" id="addScene">＋ Add scene</button></div><p class="muted small">Turn episode moments into visual directions. You can edit each scene.</p><div id="sceneList" class="empty">Create episodes first, then add storyboard scenes.</div></div></section>
 <section class="view" id="preview"><div class="card"><h3>Scene preview</h3><p class="muted small">A simple animatic preview using browser animation and speech. It is not full rendered anime footage.</p><div class="scene-stage" id="stage"><div class="scene-art" id="sceneArt">🌌</div><div class="scene-caption" id="sceneCaption">Your scene preview will appear here.</div></div><div class="row" style="margin-top:14px"><button id="playScene">▶ Play motion</button><button class="secondary" id="speakScene">🔊 Read dialogue</button><button class="ghost" id="stopScene">Stop</button></div><div class="field"><label>SELECT SCENE</label><select id="previewSelect"></select></div></div></section>
-<section class="view" id="projects"><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save project</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
+<section class="view" id="projects"><div class="card"><h3>Cloud account</h3><p class="muted small">Sign in to keep your projects in your Story2Anime cloud space. Your password is handled by Supabase Authentication.</p><div class="grid"><div class="field"><label>EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div></div><div class="row"><button id="signInButton">Sign in</button><button class="secondary" id="signUpButton">Create account</button><button class="ghost" id="signOutButton" hidden>Sign out</button></div><p id="authStatus" class="muted small">Not signed in. Your browser-saved projects still work.</p></div><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save on this device</button><button id="saveCloudProject">Save to cloud</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
 <div class="footer">Story2Anime · Prototype 0.1 · Your projects stay in this browser unless you export them.</div>
-</main></div><div class="toast" id="toast"></div>
+</main></div><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://ljgyfiskadhvntttznzo.supabase.co";
+const SUPABASE_KEY="sb_publishable_kWxIEL0IEJKNzmyxMudn_g_NuYH2V2p";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentSession=null;
 const $=id=>document.getElementById(id);
 const drawer=$("sideDrawer"),backdrop=$("drawerBackdrop"),menu=$("menuToggle");
 function openDrawer(){drawer.classList.add("open");backdrop.classList.add("show");menu.setAttribute("aria-expanded","true")}
@@ -67,5 +72,87 @@ $("saveProject").onclick=()=>{data.title=$("title").value.trim()||"Untitled anim
 document.addEventListener("click",e=>{const t=e.target;if(t.dataset.openProject!==undefined){let p=JSON.parse(localStorage.getItem("story2anime-projects")||"[]");data=p[+t.dataset.openProject].data;persist();load();toast("Project opened.")}if(t.dataset.deleteProject!==undefined){let p=JSON.parse(localStorage.getItem("story2anime-projects")||"[]");p.splice(+t.dataset.deleteProject,1);localStorage.setItem("story2anime-projects",JSON.stringify(p));renderProjects()}});
 $("exportProject").onclick=()=>{const a=document.createElement("a"),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download=(data.title||"story2anime").replace(/[^a-z0-9-_]/gi,"-")+".json";a.click();URL.revokeObjectURL(a.href)};
 $("importButton").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{data=JSON.parse(await e.target.files[0].text());persist();load();toast("Project imported.")}catch{toast("That file is not a valid Story2Anime project.")}};
+
+async function refreshAuth(){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  currentSession=session;
+  const signedIn=!!session;
+  $("authBadge").textContent=signedIn?"☁ Cloud connected":"✦ Free studio";
+  $("authStatus").textContent=signedIn?"Signed in as "+(session.user.email||"your account")+". Cloud saves are available.":"Not signed in. Device saves still work; sign in for cloud sync.";
+  $("signOutButton").hidden=!signedIn;
+  $("signInButton").hidden=signedIn;
+  $("signUpButton").hidden=signedIn;
+  if(signedIn && document.querySelector("#projects.active")) loadCloudProjects();
+}
+$("signUpButton").onclick=async()=>{
+  const email=$("authEmail").value.trim(),password=$("authPassword").value;
+  if(!email||password.length<8){$("authStatus").textContent="Enter your email and a password of at least 8 characters.";return}
+  $("authStatus").textContent="Creating your account…";
+  const {data,error}=await supabaseClient.auth.signUp({email,password});
+  $("authStatus").textContent=error?error.message:(data.session?"Account created and signed in.":"Account created. Check your email for a confirmation link, then sign in.");
+  await refreshAuth();
+};
+$("signInButton").onclick=async()=>{
+  const email=$("authEmail").value.trim(),password=$("authPassword").value;
+  $("authStatus").textContent="Signing in…";
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  $("authStatus").textContent=error?error.message:"Signed in.";
+  await refreshAuth();
+};
+$("signOutButton").onclick=async()=>{await supabaseClient.auth.signOut();await refreshAuth()};
+$("saveCloudProject").onclick=async()=>{
+  if(!currentSession){$("authStatus").textContent="Sign in first to save to the cloud.";return}
+  data.title=$("title").value.trim()||"Untitled anime";
+  const row={owner_id:currentSession.user.id,title:data.title,project_data:data,updated_at:new Date().toISOString()};
+  const result=data.cloudProjectId
+    ? await supabaseClient.from("story_projects").update(row).eq("id",data.cloudProjectId).select("id").single()
+    : await supabaseClient.from("story_projects").insert(row).select("id").single();
+  if(result.error){$("authStatus").textContent="Cloud save failed: "+result.error.message;return}
+  data.cloudProjectId=result.data.id;persist();$("authStatus").textContent="Saved to your Story2Anime cloud.";loadCloudProjects();
+};
+async function loadCloudProjects(){
+  if(!currentSession)return;
+  const {data:rows,error}=await supabaseClient.from("story_projects").select("id,title,project_data,updated_at").order("updated_at",{ascending:false});
+  const host=$("projectList");
+  if(error){host.innerHTML='<div class="empty">Cloud projects could not load: '+esc(error.message)+'</div>';return}
+  const local=JSON.parse(localStorage.getItem("story2anime-projects")||"[]");
+  host.innerHTML=(rows||[]).map((x,i)=>'<div class="item"><strong>'+esc(x.title)+'</strong><p>Cloud save · '+new Date(x.updated_at).toLocaleString()+'</p><button data-cloud-open="'+esc(x.id)+'">Open cloud project</button> <button class="ghost" data-cloud-delete="'+esc(x.id)+'">Delete cloud copy</button></div>').join("")+(local.length?'<p class="muted small">Device-only copies are also stored below in this browser.</p>':"")||'<div class="empty">No cloud projects yet. Create one and tap Save to cloud.</div>';
+}
+document.addEventListener("click",async e=>{
+  const t=e.target;
+  if(t.dataset.cloudOpen){
+    const {data:row,error}=await supabaseClient.from("story_projects").select("project_data").eq("id",t.dataset.cloudOpen).single();
+    if(error){toast("Could not open cloud project.");return}
+    data=row.project_data;data.cloudProjectId=t.dataset.cloudOpen;persist();load();toast("Cloud project opened.");
+  }
+  if(t.dataset.cloudDelete){
+    const {error}=await supabaseClient.from("story_projects").delete().eq("id",t.dataset.cloudDelete);
+    if(error){toast("Could not delete cloud project.");return}
+    if(data.cloudProjectId===t.dataset.cloudDelete){delete data.cloudProjectId;persist()}
+    loadCloudProjects();
+  }
+});
+$("generateAI").onclick=async()=>{
+  const story=$("storyText").value.trim();
+  if(story.length<30){$("aiStatus").textContent="Add your story first (at least 30 characters).";return}
+  if(!currentSession){$("aiStatus").textContent="Sign in under My Projects before using Gemini.";document.querySelector('[data-view="projects"]').click();return}
+  $("generateAI").disabled=true;$("aiStatus").textContent="Gemini is building your episode outline…";
+  const prompt="You are a careful anime story editor. Turn the user's original story into a concise episode outline. Respect the story; do not invent major plot twists. Return ONLY valid JSON with this shape: {\\"episodes\\":[{\\"title\\":string,\\"summary\\":string}]} Create 2 to 6 episodes as appropriate. Title: "+($("title").value||"Untitled anime")+". Visual style: "+$("style").value+". Genre: "+$("genre").value+". Mood: "+$("mood").value+". Story: "+story;
+  const {data:result,error}=await supabaseClient.functions.invoke("story2anime-gemini",{body:{prompt}});
+  $("generateAI").disabled=false;
+  if(error){$("aiStatus").textContent="Gemini connection failed: "+error.message;return}
+  try{
+    const raw=String(result.text||"").replace(/^\s*\`\`\`(?:json)?/i,"").replace(/\`\`\`\s*$/,"");
+    const parsed=JSON.parse(raw);
+    if(!Array.isArray(parsed.episodes)||!parsed.episodes.length)throw new Error("No episodes returned.");
+    data.title=$("title").value.trim()||"Untitled anime";
+    data.story=story;data.style=$("style").value;data.genre=$("genre").value;data.mood=$("mood").value;
+    data.episodes=parsed.episodes.slice(0,10).map((ep,i)=>({id:Date.now()+i,title:String(ep.title||"Episode "+(i+1)),summary:String(ep.summary||"")}));
+    persist();render();$("aiStatus").textContent="Gemini created "+data.episodes.length+" episodes. Review and edit them any time.";
+    document.querySelector('[data-view="episodes"]').click();
+  }catch(err){$("aiStatus").textContent="Gemini replied, but the outline wasn't valid JSON. Try again. "+err.message}
+};
+supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
+refreshAuth();
 load();
 </script></body></html>
