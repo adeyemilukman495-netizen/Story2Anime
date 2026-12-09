@@ -142,7 +142,7 @@ $("generateAI").onclick=async()=>{
   $("generateAI").disabled=false;
   if(error){$("aiStatus").textContent="Gemini connection failed: "+error.message;return}
   try{
-    const raw=String(result.text||"").replace(/^\s*\`\`\`(?:json)?/i,"").replace(/\`\`\`\s*$/,"");
+    const raw=String(result.text||"").replace(/^\s*[\x60]{3}(?:json)?/i,"").replace(/[\x60]{3}\s*$/,"");
     const parsed=JSON.parse(raw);
     if(!Array.isArray(parsed.episodes)||!parsed.episodes.length)throw new Error("No episodes returned.");
     data.title=$("title").value.trim()||"Untitled anime";
