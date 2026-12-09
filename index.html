@@ -137,7 +137,7 @@ $("generateAI").onclick=async()=>{
   if(story.length<30){$("aiStatus").textContent="Add your story first (at least 30 characters).";return}
   if(!currentSession){$("aiStatus").textContent="Sign in under My Projects before using Gemini.";document.querySelector('[data-view="projects"]').click();return}
   $("generateAI").disabled=true;$("aiStatus").textContent="Gemini is building your episode outline…";
-  const prompt="You are a careful anime story editor. Turn the user's original story into a concise episode outline. Respect the story; do not invent major plot twists. Return ONLY valid JSON with this shape: {\\"episodes\\":[{\\"title\\":string,\\"summary\\":string}]} Create 2 to 6 episodes as appropriate. Title: "+($("title").value||"Untitled anime")+". Visual style: "+$("style").value+". Genre: "+$("genre").value+". Mood: "+$("mood").value+". Story: "+story;
+  const prompt="You are a careful anime story editor. Turn the user's original story into a concise episode outline. Respect the story; do not invent major plot twists. Return ONLY valid JSON with this shape: {\"episodes\":[{\"title\":string,\"summary\":string}]} Create 2 to 6 episodes as appropriate. Title: "+($("title").value||"Untitled anime")+". Visual style: "+$("style").value+". Genre: "+$("genre").value+". Mood: "+$("mood").value+". Story: "+story;
   const {data:result,error}=await supabaseClient.functions.invoke("story2anime-gemini",{body:{prompt}});
   $("generateAI").disabled=false;
   if(error){$("aiStatus").textContent="Gemini connection failed: "+error.message;return}
