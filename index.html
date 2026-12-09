@@ -136,21 +136,28 @@ $("generateAI").onclick=async()=>{
   const story=$("storyText").value.trim();
   if(story.length<30){$("aiStatus").textContent="Add your story first (at least 30 characters).";return}
   if(!currentSession){$("aiStatus").textContent="Sign in under My Projects before using Gemini.";document.querySelector('[data-view="projects"]').click();return}
-  $("generateAI").disabled=true;$("aiStatus").textContent="Gemini is building your episode outline…";
+  $("generateAI").disabled=true;$("aiStatus").textContent="Building your episode outline…";
   const prompt="You are a careful anime story editor. Turn the user's original story into a concise episode outline. Respect the story; do not invent major plot twists. Return ONLY valid JSON with this shape: {\"episodes\":[{\"title\":string,\"summary\":string}]} Create 2 to 6 episodes as appropriate. Title: "+($("title").value||"Untitled anime")+". Visual style: "+$("style").value+". Genre: "+$("genre").value+". Mood: "+$("mood").value+". Story: "+story;
-  const {data:result,error}=await supabaseClient.functions.invoke("story2anime-gemini",{body:{prompt}});
+  let result=null, provider="Gemini", lastError=null;
+  const gemini=await supabaseClient.functions.invoke("story2anime-gemini",{body:{prompt}});
+  result=gemini.data;lastError=gemini.error;
+  if(lastError){
+    $("aiStatus").textContent="Gemini is unavailable. Trying the Groq backup…";
+    const groq=await supabaseClient.functions.invoke("story2anime-groq",{body:{prompt,model:"openai/gpt-oss-120b",max_completion_tokens:2048}});
+    result=groq.data;lastError=groq.error;provider="Groq";
+  }
   $("generateAI").disabled=false;
-  if(error){$("aiStatus").textContent="Gemini connection failed: "+error.message;return}
+  if(lastError){$("aiStatus").textContent="AI generation failed. Gemini and Groq could not complete the request. Check that both API keys are configured in Supabase.";return}
   try{
-    const raw=String(result.text||"").replace(/^\s*[\x60]{3}(?:json)?/i,"").replace(/[\x60]{3}\s*$/,"");
+    const raw=String(result?.text||"").replace(/^\s*[\x60]{3}(?:json)?/i,"").replace(/[\x60]{3}\s*$/,"");
     const parsed=JSON.parse(raw);
     if(!Array.isArray(parsed.episodes)||!parsed.episodes.length)throw new Error("No episodes returned.");
     data.title=$("title").value.trim()||"Untitled anime";
     data.story=story;data.style=$("style").value;data.genre=$("genre").value;data.mood=$("mood").value;
     data.episodes=parsed.episodes.slice(0,10).map((ep,i)=>({id:Date.now()+i,title:String(ep.title||"Episode "+(i+1)),summary:String(ep.summary||"")}));
-    persist();render();$("aiStatus").textContent="Gemini created "+data.episodes.length+" episodes. Review and edit them any time.";
+    persist();render();$("aiStatus").textContent=provider+" created "+data.episodes.length+" episodes. Review and edit them any time.";
     document.querySelector('[data-view="episodes"]').click();
-  }catch(err){$("aiStatus").textContent="Gemini replied, but the outline wasn't valid JSON. Try again. "+err.message}
+  }catch(err){$("aiStatus").textContent=provider+" replied, but the outline wasn't valid JSON. Try again. "+err.message}
 };
 supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 refreshAuth();
