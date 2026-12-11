@@ -3,12 +3,79 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090812"><meta name="description" content="Turn your original stories into anime episodes, characters and animated storyboards.">
-<title>Story2Anime — Your story, animated</title>
+<title>Story2Anime — Anime Director Studio</title>
 <style>
 :root{--bg:#090812;--panel:#141322;--panel2:#1c1a2d;--line:#302d45;--text:#f5f2ff;--muted:#aaa5c0;--purple:#9b7bff;--pink:#ff70b8;--cyan:#75d9ed}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#21163c 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;color:white;background:linear-gradient(120deg,#8059ef,#bd62c8);font-weight:700}button.secondary{background:#252238;border:1px solid var(--line)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1440px;margin:auto;min-height:100vh;display:block}.side{position:fixed;z-index:20;inset:0 auto 0 0;width:min(300px,84vw);padding:25px 17px;border-right:1px solid var(--line);background:#100d1df5;backdrop-filter:blur(22px);transform:translateX(-105%);transition:transform .28s ease;box-shadow:20px 0 60px #0008;overflow-y:auto}.side.open{transform:translateX(0)!important;visibility:visible;pointer-events:auto}.drawer-backdrop{position:fixed;inset:0;background:#03020ab8;z-index:19;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}.menu-toggle{position:relative;z-index:30;pointer-events:auto;cursor:pointer;width:44px;height:44px;flex:0 0 44px;padding:0;border:1px solid var(--line);background:#1b172b;font-size:20px}.top{justify-content:flex-start}.top-copy{flex:1}.top{position:relative}.main{max-width:1200px;margin:auto}.brand{display:flex;gap:11px;align-items:center;font-size:20px;font-weight:900;margin:0 7px 30px}.mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:21px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:var(--muted);text-align:left;font-weight:600}.nav button.active,.nav button:hover{background:#28223f;color:white}.side-note{margin:35px 7px;padding:14px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px}.main{padding:28px clamp(18px,4vw,55px);min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--pink);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.top h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:5px 0}.top p{margin:5px 0;color:var(--muted)}.status{border:1px solid #3b3456;color:#c6baff;border-radius:30px;padding:8px 12px;font-size:12px;white-space:nowrap}.view{display:none}.view.active{display:block}.hero{padding:30px;border:1px solid #40345f;border-radius:22px;background:linear-gradient(120deg,#21173d,#171329 65%,#24152e);margin-bottom:22px;position:relative;overflow:hidden}.hero:after{content:'✦';position:absolute;right:8%;top:5%;font-size:110px;color:#ffffff0d}.hero h2{font-size:clamp(25px,4vw,40px);max-width:650px;line-height:1.12;margin:8px 0}.hero p{color:#c5bfd8;max-width:610px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}.card h3{margin:0 0 13px;font-size:17px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:#c4bfd5;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#0d0b17;color:white;border-radius:11px;padding:12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple)}textarea{min-height:150px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.muted{color:var(--muted)}.small{font-size:12px}.item{padding:14px;background:#1a1828;border:1px solid var(--line);border-radius:13px;margin:9px 0}.item strong{display:block}.item p{margin:5px 0;color:var(--muted);font-size:13px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.scene-stage{min-height:300px;border-radius:17px;background:radial-gradient(circle at 50% 40%,#503b78,#1b1730 45%,#090812);display:grid;place-items:center;overflow:hidden;position:relative}.scene-art{font-size:75px;animation:float 3s ease-in-out infinite}.scene-caption{position:absolute;z-index:6;bottom:15px;left:15px;right:15px;text-align:center;background:#090812b8;padding:12px;border-radius:12px}.scene-stage.playing .scene-art{animation:travel 2.5s ease-in-out infinite alternate}.scene-stage img{width:100%;height:100%;min-height:300px;max-height:560px;object-fit:contain;position:absolute;inset:0;margin:auto;transform-origin:center;opacity:1}.scene-stage.playing img.motion-zoom-in{animation:motionZoomIn 5s ease-in-out both}.scene-stage.playing img.motion-zoom-out{animation:motionZoomOut 5s ease-in-out both}.scene-stage.playing img.motion-pan-left{animation:motionPanLeft 5s ease-in-out both}.scene-stage.playing img.motion-pan-right{animation:motionPanRight 5s ease-in-out both}.scene-stage.playing img.motion-float{animation:motionFloat 4s ease-in-out both}.scene-stage.transition-fade{animation:stageFade .65s ease}.scene-stage.transition-slide{animation:stageSlide .65s ease}@keyframes float{50%{transform:translateY(-12px)}}@keyframes travel{from{transform:translateX(-65px) scale(.9)}to{transform:translateX(65px) scale(1.1)}}@keyframes motionZoomIn{from{transform:scale(1)}to{transform:scale(1.28)}}@keyframes motionZoomOut{from{transform:scale(1.28)}to{transform:scale(1)}}@keyframes motionPanLeft{from{transform:scale(1.18) translateX(5%)}to{transform:scale(1.18) translateX(-5%)}}@keyframes motionPanRight{from{transform:scale(1.18) translateX(-5%)}to{transform:scale(1.18) translateX(5%)}}@keyframes motionFloat{0%,100%{transform:scale(1.04) translateY(0)}50%{transform:scale(1.08) translateY(-2%)}}@keyframes stageFade{from{opacity:.25}to{opacity:1}}@keyframes stageSlide{from{transform:translateX(3%);opacity:.4}to{transform:translateX(0);opacity:1}}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#27213d;border:1px solid #62518c;padding:12px 18px;border-radius:12px;display:none;z-index:5}.footer{margin-top:30px;color:#827d98;font-size:11px;text-align:center}
 @media(max-width:800px){.main{padding:18px 14px}.top{align-items:flex-start}.status{font-size:10px}.grid{grid-template-columns:1fr}.hero{padding:22px}}
-.character-layer-preview{display:flex;align-items:center;gap:12px;margin-top:10px}.character-layer-preview img{width:90px;height:110px;object-fit:contain;background:#0d0b17;border:1px dashed var(--line);border-radius:10px}.character-overlay{position:absolute;z-index:2;left:50%;top:48%;width:min(55%,280px);max-height:78%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center;pointer-events:none}.scene-stage.playing .character-overlay.char-bob{animation:charBob 1.4s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-slide{animation:charSlide 3s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-pulse{animation:charPulse 1.8s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-hover{animation:charHover 2.2s ease-in-out infinite alternate}@keyframes charBob{to{transform:translate(-50%,-58%)}}@keyframes charSlide{to{transform:translate(-35%,-50%)}}@keyframes charPulse{to{transform:translate(-50%,-50%) scale(1.07)}}@keyframes charHover{to{transform:translate(-50%,-54%) rotate(2deg)}}.scene-image-slot{margin-top:10px}.s2a-sprite-canvas{position:absolute;z-index:4;left:50%;top:52%;width:min(42%,220px);height:auto;max-height:72%;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(0 5px 9px #0009);pointer-events:none}.scene-image-slot img{border:1px solid var(--line)}.scene-dialogue{position:absolute;z-index:6;left:6%;right:6%;bottom:76px;padding:12px 16px;border:1px solid #ffffff40;border-radius:12px;background:#080711e8;color:#fff;text-align:center;font-weight:650;box-shadow:0 8px 30px #0008}.episode-progress-wrap{margin:12px 0 4px}.episode-progress-wrap .row{justify-content:space-between}.episode-progress-wrap progress{width:100%;height:8px;accent-color:var(--pink)}</style>
+.character-layer-preview{display:flex;align-items:center;gap:12px;margin-top:10px}.character-layer-preview img{width:90px;height:110px;object-fit:contain;background:#0d0b17;border:1px dashed var(--line);border-radius:10px}.character-overlay{position:absolute;z-index:2;left:50%;top:48%;width:min(55%,280px);max-height:78%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center;pointer-events:none}.scene-stage.playing .character-overlay.char-bob{animation:charBob 1.4s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-slide{animation:charSlide 3s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-pulse{animation:charPulse 1.8s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-hover{animation:charHover 2.2s ease-in-out infinite alternate}@keyframes charBob{to{transform:translate(-50%,-58%)}}@keyframes charSlide{to{transform:translate(-35%,-50%)}}@keyframes charPulse{to{transform:translate(-50%,-50%) scale(1.07)}}@keyframes charHover{to{transform:translate(-50%,-54%) rotate(2deg)}}.scene-image-slot{margin-top:10px}.s2a-sprite-canvas{position:absolute;z-index:4;left:50%;top:52%;width:min(42%,220px);height:auto;max-height:72%;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(0 5px 9px #0009);pointer-events:none}.scene-image-slot img{border:1px solid var(--line)}.scene-dialogue{position:absolute;z-index:6;left:6%;right:6%;bottom:76px;padding:12px 16px;border:1px solid #ffffff40;border-radius:12px;background:#080711e8;color:#fff;text-align:center;font-weight:650;box-shadow:0 8px 30px #0008}.episode-progress-wrap{margin:12px 0 4px}.episode-progress-wrap .row{justify-content:space-between}.episode-progress-wrap progress{width:100%;height:8px;accent-color:var(--pink)}
+/* Anime Director dashboard redesign — additive styles; existing studio components remain intact */
+:root{--bg:#080a12;--panel:#111522;--panel2:#171d2c;--line:#283246;--text:#f2f5fc;--muted:#98a4ba;--purple:#9277ff;--pink:#d17bff;--cyan:#73d8e8}
+body{background:radial-gradient(ellipse at 72% -12%,#25204b 0,transparent 36%),radial-gradient(ellipse at 8% 18%,#102c3b 0,transparent 30%),var(--bg);color:var(--text)}
+.side{width:252px;padding:25px 15px;background:rgba(10,14,24,.96);border-right:1px solid #263044;box-shadow:12px 0 42px #0004}
+.brand{font-size:18px;letter-spacing:.2px;margin:0 8px 34px}
+.mark{background:linear-gradient(135deg,#7b6cff,#5dc8df);box-shadow:0 8px 24px #6f70ff45}
+.nav{gap:6px}
+.nav button{border:1px solid transparent;border-radius:11px;padding:12px 13px;color:#9ba8bc}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,#242344,#182a39);border-color:#393c61;color:#fff}
+.side-note{background:#111a29;border-color:#29384d;margin:30px 5px;padding:15px}
+.main{max-width:none;margin:0 0 0 252px;padding:25px clamp(18px,3.2vw,52px);width:auto}
+.top{padding-bottom:20px;margin-bottom:25px;border-bottom:1px solid #222c3d}
+.eyebrow{color:#8bd7e6;letter-spacing:1.8px}
+.status{border-color:#35516a;background:#102433;color:#a9e7f0}
+.hero{background:linear-gradient(115deg,#171e32,#17152c 60%,#1b2035);border-color:#34415a}
+.card{background:linear-gradient(145deg,#131a29,#101522);border-color:#293449;box-shadow:0 12px 35px #0002}
+.card h3{letter-spacing:.1px}
+.field input,.field textarea,.field select{background:#0b111d;border-color:#2a3549}
+button{background:linear-gradient(120deg,#7466ee,#4aaec7);box-shadow:0 7px 20px #5149c52b}
+button.secondary{background:#1a2434;border-color:#344258}
+button.ghost{background:transparent}
+.view.active{animation:directorFade .24s ease}
+@keyframes directorFade{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.director-dashboard{display:grid;gap:19px;margin-bottom:25px}
+.director-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr);gap:20px;align-items:stretch;padding:clamp(22px,3vw,34px);border:1px solid #34445d;border-radius:22px;background:linear-gradient(115deg,#172337 0%,#17172d 58%,#20203d 100%);position:relative;overflow:hidden;min-height:245px}
+.director-hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:8%;top:-58%;border:1px solid #ffffff12;box-shadow:0 0 0 28px #ffffff05,0 0 0 58px #ffffff04}
+.director-copy{position:relative;z-index:2;align-self:center}
+.director-kicker{display:flex;justify-content:space-between;align-items:center;color:#a9b9d0;font-size:11px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase}
+.director-kicker span:last-child{color:#8edce7;letter-spacing:.8px}
+.director-copy h2{font-size:clamp(27px,4vw,43px);line-height:1.08;max-width:650px;margin:12px 0}
+.director-copy p{color:#b5c0d2;max-width:590px;margin:0 0 18px}
+.director-actions{display:flex;gap:10px;flex-wrap:wrap}
+.director-actions button{flex:0 0 auto}
+.director-art{min-height:185px;position:relative;display:grid;place-items:center;z-index:1}
+.director-orbit{width:min(220px,90%);aspect-ratio:1;border-radius:50%;border:1px solid #92a6d733;display:grid;place-items:center;background:radial-gradient(circle,#54638b35 0 22%,transparent 23%),radial-gradient(circle at 50% 50%,#7d73d72b,transparent 66%)}
+.director-orbit:before,.director-orbit:after{content:"";position:absolute;width:76%;height:38%;border:1px solid #8a9dce66;border-radius:50%;transform:rotate(-32deg)}
+.director-orbit:after{transform:rotate(54deg);width:92%;height:27%;border-color:#7ed9e455}
+.director-core{width:74px;height:74px;border-radius:24px;display:grid;place-items:center;font-size:35px;background:linear-gradient(145deg,#8176ed,#3e9cb5);box-shadow:0 0 55px #7a72f755}
+.director-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.director-stat{padding:15px 17px;border:1px solid #28364a;border-radius:15px;background:#111927}
+.director-stat b{display:block;font-size:17px;color:#f1f5ff;margin-bottom:2px}
+.director-stat span{font-size:11px;color:#91a0b7;letter-spacing:1px;text-transform:uppercase}
+.director-section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:2px 1px 0}
+.director-section-head h3{margin:0;font-size:18px}
+.director-section-head p{margin:3px 0 0;color:#93a1b8;font-size:12px}
+.director-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.director-tool{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;min-height:130px;padding:17px;border:1px solid #29374c;border-radius:16px;background:linear-gradient(145deg,#151e2e,#111724);box-shadow:none;transition:transform .18s,border-color .18s,background .18s}
+.director-tool:hover{transform:translateY(-3px);border-color:#59658e;background:linear-gradient(145deg,#1c2940,#171a30)}
+.director-tool .tool-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#28314b;color:#a9dfea;font-size:19px}
+.director-tool strong{font-size:14px;color:#f3f6fc}
+.director-tool small{font-size:11px;line-height:1.4;color:#9ba8bd;font-weight:500}
+.director-lower-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}
+.director-panel{padding:18px;border:1px solid #29364a;border-radius:16px;background:#111825}
+.director-panel h3{font-size:15px;margin:0 0 12px}
+.director-step{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #253044}
+.director-step:first-of-type{border-top:0}
+.director-step .step-no{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;background:#26344a;color:#a9e4ee;font-size:11px;font-weight:800}
+.director-step strong{display:block;font-size:12px}
+.director-step small{display:block;color:#94a1b7;font-size:11px}
+.director-project-name{font-size:17px;font-weight:800;margin:3px 0 5px;overflow-wrap:anywhere}
+.director-project-note{font-size:12px;color:#96a4ba;line-height:1.6}
+.director-project-pill{display:inline-flex;margin-top:12px;padding:6px 9px;border:1px solid #315365;border-radius:30px;color:#9cdeea;background:#112936;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+@media(min-width:801px){.side{transform:none;visibility:visible;pointer-events:auto}.main{margin-left:252px}.menu-toggle{display:none}}
+@media(max-width:800px){.side{transform:translateX(-105%);width:min(285px,86vw)}.main{margin-left:0;padding:17px 14px}.top{align-items:center}.director-hero{grid-template-columns:1fr;min-height:0}.director-art{min-height:115px}.director-orbit{width:130px}.director-stats{grid-template-columns:1fr 1fr 1fr;gap:7px}.director-stat{padding:12px 9px}.director-stat b{font-size:14px}.director-stat span{font-size:9px}.director-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.director-lower-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.director-tool-grid{grid-template-columns:1fr 1fr}.director-tool{min-height:122px;padding:13px}.director-copy h2{font-size:29px}.director-actions button{width:100%}}
+
+</style>
 </head>
 <body>
 <script>
@@ -18,7 +85,7 @@ function s2aNavigate(id){
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
  target.classList.add("active");
  document.querySelectorAll(".nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
- const labels={story:["Create your anime","Start with a story. Shape it into an episode."],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
+ const labels={story:["Anime Director","Your production workspace"],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
  const label=labels[id]; if(label){document.getElementById("pageTitle").textContent=label[0];document.getElementById("pageSub").textContent=label[1];}
  document.getElementById("sideDrawer").classList.remove("open");
  document.getElementById("drawerBackdrop").classList.remove("show");
@@ -28,11 +95,55 @@ function s2aNavigate(id){
 <div class="app">
 
 <aside class="side" id="sideDrawer"><div class="brand"><span class="mark">✦</span> Story2Anime</div><nav class="nav">
-<button type="button" class="active" data-view="story" onclick="s2aNavigate('story')">✎ &nbsp; My Story</button><button type="button" data-view="episodes" onclick="s2aNavigate('episodes')">▤ &nbsp; Episodes</button><button type="button" data-view="characters" onclick="s2aNavigate('characters')">♙ &nbsp; Characters</button><button type="button" data-view="board" onclick="s2aNavigate('board')">▦ &nbsp; Storyboard</button><button type="button" data-view="preview" onclick="s2aNavigate('preview')">▶ &nbsp; Preview</button><button type="button" data-view="projects" onclick="s2aNavigate('projects')">▣ &nbsp; My Projects</button>
-</nav><div class="side-note"><b>YOUR CREATIVE STUDIO</b><p>Build your story one scene at a time. Your work is saved in this browser.</p></div></aside>
+<button type="button" class="active" data-view="story" onclick="s2aNavigate('story')">✎ &nbsp; Production desk</button><button type="button" data-view="episodes" onclick="s2aNavigate('episodes')">▤ &nbsp; Episodes</button><button type="button" data-view="characters" onclick="s2aNavigate('characters')">♙ &nbsp; Characters</button><button type="button" data-view="board" onclick="s2aNavigate('board')">▦ &nbsp; Storyboard</button><button type="button" data-view="preview" onclick="s2aNavigate('preview')">▶ &nbsp; Animatic preview</button><button type="button" data-view="projects" onclick="s2aNavigate('projects')">▣ &nbsp; My Projects</button>
+</nav><div class="side-note"><b>DIRECTOR WORKSPACE</b><p>One place for your story, cast, scenes, sound and episode previews.</p></div></aside>
 <main class="main">
-<header class="top"><button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="top-copy"><div class="eyebrow">Your imagination, your world</div><h1 id="pageTitle">Create your anime</h1><p id="pageSub">Start with a story. Shape it into an episode.</p></div><span class="status" id="authBadge">✦ Free studio</span></header>
+<header class="top"><button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="top-copy"><div class="eyebrow">Anime production workspace</div><h1 id="pageTitle">Anime Director</h1><p id="pageSub">Plan episodes, direct scenes and build your anime.</p></div><span class="status" id="authBadge">✦ Free studio</span></header>
 <section class="view active" id="story">
+
+<div class="director-dashboard" aria-label="Anime Director production dashboard">
+  <div class="director-kicker"><span>Anime Director · Production workspace</span><span>✦ Free creative tools</span></div>
+  <div class="director-hero">
+    <div class="director-copy">
+      <div class="eyebrow">Your next episode starts here</div>
+      <h2>Direct every moment of your anime.</h2>
+      <p>Shape the story, build your cast, direct each scene and review your episode in one creative workspace.</p>
+      <div class="director-actions">
+        <button type="button" onclick="s2aNavigate('board')">Open storyboard ↗</button>
+        <button type="button" class="secondary" onclick="s2aNavigate('characters')">Build your cast</button>
+      </div>
+    </div>
+    <div class="director-art" aria-hidden="true"><div class="director-orbit"><div class="director-core">✦</div></div></div>
+  </div>
+  <div class="director-stats">
+    <div class="director-stat"><b>01 · Story</b><span>Write the world</span></div>
+    <div class="director-stat"><b>02 · Cast</b><span>Shape characters</span></div>
+    <div class="director-stat"><b>03 · Scenes</b><span>Direct the episode</span></div>
+  </div>
+  <div class="director-section-head"><div><h3>Production tools</h3><p>Jump straight into the part you want to create.</p></div></div>
+  <div class="director-tool-grid">
+    <button type="button" class="director-tool" onclick="s2aNavigate('story')"><span class="tool-icon">✎</span><strong>Story & script</strong><small>Write your premise and shape the episode outline.</small></button>
+    <button type="button" class="director-tool" onclick="s2aNavigate('episodes')"><span class="tool-icon">▤</span><strong>Episode manager</strong><small>Organise episode titles and story progression.</small></button>
+    <button type="button" class="director-tool" onclick="s2aNavigate('characters')"><span class="tool-icon">♙</span><strong>Character studio</strong><small>Create reusable characters and visual profiles.</small></button>
+    <button type="button" class="director-tool" onclick="s2aNavigate('board')"><span class="tool-icon">▦</span><strong>Scene direction</strong><small>Build shots, backgrounds and character layers.</small></button>
+    <button type="button" class="director-tool" onclick="s2aNavigate('preview')"><span class="tool-icon">▶</span><strong>Animatic preview</strong><small>Review camera motion, dialogue and sound.</small></button>
+    <button type="button" class="director-tool" onclick="s2aNavigate('projects')"><span class="tool-icon">▣</span><strong>Project library</strong><small>Save, reopen and manage your productions.</small></button>
+  </div>
+  <div class="director-lower-grid">
+    <div class="director-panel">
+      <h3>Production flow</h3>
+      <div class="director-step"><span class="step-no">01</span><div><strong>Write your story</strong><small>Set the world, genre and visual direction.</small></div></div>
+      <div class="director-step"><span class="step-no">02</span><div><strong>Build your cast</strong><small>Design characters and keep their look consistent.</small></div></div>
+      <div class="director-step"><span class="step-no">03</span><div><strong>Direct and preview</strong><small>Arrange scenes, dialogue, motion and sound.</small></div></div>
+    </div>
+    <div class="director-panel">
+      <h3>Current production</h3>
+      <div class="director-project-name" id="directorProjectName">Untitled anime</div>
+      <div class="director-project-note">Your working draft autosaves on this device. Sign in under Project Library to save and reopen projects with your existing Supabase connection.</div>
+      <span class="director-project-pill">Workspace ready</span>
+    </div>
+  </div>
+</div>
 <div class="hero"><div class="eyebrow">Story studio</div><h2>Every great anime begins with a story.</h2><p>Bring your original idea. Build characters, split your story into episodes and create a moving storyboard preview.</p></div>
 <div class="grid"><div class="card"><h3>01 · Your story</h3><div class="field"><label>ANIME TITLE</label><input id="title" placeholder="e.g. The Last Celestial"></div><div class="field"><label>STORY / SCRIPT</label><textarea id="storyText" placeholder="Write or paste your original story here. Include the world, the main character and what happens..."></textarea></div><div class="row"><button id="makeEpisodes">Create episode outline →</button><button class="secondary" id="generateAI">✦ Generate with Gemini</button></div><p class="muted small" id="aiStatus">AI generation uses your connected Gemini key through a secure server function.</p></div>
 <div class="card"><h3>02 · Choose your direction</h3><div class="field"><label>VISUAL STYLE</label><select id="style"><option>Japanese anime-inspired</option><option>Chinese cultivation-inspired</option><option>Korean fantasy-inspired</option><option>Cinematic fantasy</option><option>Dark supernatural</option></select></div><div class="field"><label>GENRE</label><select id="genre"><option>Action fantasy</option><option>Supernatural</option><option>Adventure</option><option>Revenge and redemption</option><option>Mystery</option><option>Comedy</option><option>Drama</option></select></div><div class="field"><label>MOOD</label><select id="mood"><option>Epic and intense</option><option>Dark and mysterious</option><option>Emotional</option><option>Hopeful</option><option>Funny and energetic</option></select></div><p class="muted small">This first version creates a local episode outline and storyboard. AI generation can be connected later through a free-quota provider; no paid API is required to use the basic studio.</p></div></div>
@@ -69,7 +180,7 @@ function s2aNavigate(id){
  function setupNavigation(){
   const drawer=document.getElementById("sideDrawer"),backdrop=document.getElementById("drawerBackdrop"),menu=document.getElementById("menuToggle");
   if(!drawer||!backdrop||!menu)return;
-  const pageLabels={story:["Create your anime","Start with a story. Shape it into an episode."],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
+  const pageLabels={story:["Anime Director","Your production workspace"],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
   function close(){drawer.classList.remove("open");backdrop.classList.remove("show");menu.setAttribute("aria-expanded","false")}
   function open(){drawer.classList.add("open");backdrop.classList.add("show");menu.setAttribute("aria-expanded","true")}
   menu.addEventListener("click",function(){drawer.classList.contains("open")?close():open()});
@@ -109,7 +220,7 @@ document.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.client
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 
 let data={title:"",story:"",style:"Japanese anime-inspired",genre:"Action fantasy",mood:"Epic and intense",episodes:[],characters:[],scenes:[]};
-const labels={story:["Create your anime","Start with a story. Shape it into an episode."],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
+const labels={story:["Anime Director","Your production workspace"],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2300)}
 function persist(){localStorage.setItem("story2anime-current",JSON.stringify(data))}
 async function uploadArtwork(dataUrl,folder){
@@ -265,6 +376,10 @@ $("generateAI").onclick=async()=>{
 supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 refreshAuth();
 load();
+const directorProjectName=document.getElementById("directorProjectName");
+const syncDirectorProjectName=()=>{if(directorProjectName)directorProjectName.textContent=document.getElementById("title").value.trim()||"Untitled anime"};
+document.getElementById("title").addEventListener("input",syncDirectorProjectName);
+syncDirectorProjectName();
 </script>
 
 <script>
