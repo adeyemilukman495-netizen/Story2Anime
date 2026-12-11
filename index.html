@@ -182,28 +182,46 @@ async function refreshAuth(){
   const {data:{session}}=await supabaseClient.auth.getSession();
   currentSession=session;
   const signedIn=!!session;
-  $("authBadge").textContent=signedIn?"☁ Cloud connected":"✦ Free studio";
-  $("authStatus").textContent=signedIn?"Signed in as "+(session.user.email||"your account")+". Cloud saves are available.":"Not signed in. Device saves still work; sign in for cloud sync.";
+  $("authBadge").textContent=signedIn?"☁ Account connected · Account":"✦ Free studio · Account";
   $("signOutButton").hidden=!signedIn;
   $("signInButton").hidden=signedIn;
   $("signUpButton").hidden=signedIn;
-  $("authBadge").textContent=signedIn?"☁ Account connected · Account":"✦ Free studio · Account";
   if(signedIn && document.querySelector("#projects.active")) loadCloudProjects();
+  return session;
 }
 $("signUpButton").onclick=async()=>{
   const email=$("authEmail").value.trim(),password=$("authPassword").value;
-  if(!email||password.length<8){$("authStatus").textContent="Enter your email and a password of at least 8 characters.";return}
-  $("authStatus").textContent="Creating your account…";
-  const {data,error}=await supabaseClient.auth.signUp({email,password});
-  $("authStatus").textContent=error?error.message:(data.session?"Account created and signed in.":"Account created. Check your email for a confirmation link, then sign in.");
-  await refreshAuth();
+  if(!email||password.length<8){$("authStatus").textContent="Enter a valid email and a password of at least 8 characters.";return}
+  const button=$("signUpButton");button.disabled=true;button.textContent="Creating account…";
+  $("authStatus").textContent="Creating your account. Please wait…";
+  try{
+    const {data,error}=await supabaseClient.auth.signUp({email,password});
+    if(error)throw error;
+    const session=await refreshAuth();
+    if(session){
+      $("authStatus").textContent="Your account has been created and you are signed in. Welcome to Story2Anime!";
+      s2aNavigate("story");
+    }else{
+      $("authStatus").textContent="Your sign-up request was accepted. Check your email for a confirmation link, then return here to sign in.";
+    }
+  }catch(error){
+    $("authStatus").textContent=error?.message||"We couldn't create your account. Please check your connection and try again.";
+  }finally{button.disabled=false;button.textContent="Create free account"}
 };
 $("signInButton").onclick=async()=>{
   const email=$("authEmail").value.trim(),password=$("authPassword").value;
-  $("authStatus").textContent="Signing in…";
-  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-  $("authStatus").textContent=error?error.message:"Signed in.";
-  await refreshAuth();
+  if(!email||!password){$("authStatus").textContent="Enter your email and password first.";return}
+  const button=$("signInButton");button.disabled=true;button.textContent="Signing in…";
+  $("authStatus").textContent="Signing in. Please wait…";
+  try{
+    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await refreshAuth();
+    $("authStatus").textContent="You are signed in. Your cloud projects are ready.";
+    s2aNavigate("story");
+  }catch(error){
+    $("authStatus").textContent=error?.message||"We couldn't sign you in. Please check your details and try again.";
+  }finally{button.disabled=false;button.textContent="Sign in"}
 };
 $("signOutButton").onclick=async()=>{await supabaseClient.auth.signOut();await refreshAuth()};
 document.addEventListener("s2a-open-account",refreshAuth);
