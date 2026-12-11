@@ -11,10 +11,24 @@
 .character-layer-preview{display:flex;align-items:center;gap:12px;margin-top:10px}.character-layer-preview img{width:90px;height:110px;object-fit:contain;background:#0d0b17;border:1px dashed var(--line);border-radius:10px}.character-overlay{position:absolute;z-index:2;left:50%;top:48%;width:min(55%,280px);max-height:78%;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center;pointer-events:none}.scene-stage.playing .character-overlay.char-bob{animation:charBob 1.4s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-slide{animation:charSlide 3s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-pulse{animation:charPulse 1.8s ease-in-out infinite alternate}.scene-stage.playing .character-overlay.char-hover{animation:charHover 2.2s ease-in-out infinite alternate}@keyframes charBob{to{transform:translate(-50%,-58%)}}@keyframes charSlide{to{transform:translate(-35%,-50%)}}@keyframes charPulse{to{transform:translate(-50%,-50%) scale(1.07)}}@keyframes charHover{to{transform:translate(-50%,-54%) rotate(2deg)}}.scene-image-slot{margin-top:10px}.s2a-sprite-canvas{position:absolute;z-index:4;left:50%;top:52%;width:min(42%,220px);height:auto;max-height:72%;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(0 5px 9px #0009);pointer-events:none}.scene-image-slot img{border:1px solid var(--line)}.scene-dialogue{position:absolute;z-index:6;left:6%;right:6%;bottom:76px;padding:12px 16px;border:1px solid #ffffff40;border-radius:12px;background:#080711e8;color:#fff;text-align:center;font-weight:650;box-shadow:0 8px 30px #0008}.episode-progress-wrap{margin:12px 0 4px}.episode-progress-wrap .row{justify-content:space-between}.episode-progress-wrap progress{width:100%;height:8px;accent-color:var(--pink)}</style>
 </head>
 <body>
+<script>
+function s2aNavigate(id){
+ const target=document.getElementById(id);
+ if(!target)return;
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ target.classList.add("active");
+ document.querySelectorAll(".nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ const labels={story:["Create your anime","Start with a story. Shape it into an episode."],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
+ const label=labels[id]; if(label){document.getElementById("pageTitle").textContent=label[0];document.getElementById("pageSub").textContent=label[1];}
+ document.getElementById("sideDrawer").classList.remove("open");
+ document.getElementById("drawerBackdrop").classList.remove("show");
+ document.getElementById("menuToggle").setAttribute("aria-expanded","false");
+}
+</script>
 <div class="app">
 
 <aside class="side" id="sideDrawer"><div class="brand"><span class="mark">✦</span> Story2Anime</div><nav class="nav">
-<button class="active" data-view="story">✎ &nbsp; My Story</button><button data-view="episodes">▤ &nbsp; Episodes</button><button data-view="characters">♙ &nbsp; Characters</button><button data-view="board">▦ &nbsp; Storyboard</button><button data-view="preview">▶ &nbsp; Preview</button><button data-view="projects">▣ &nbsp; My Projects</button>
+<button type="button" class="active" data-view="story" onclick="s2aNavigate('story')">✎ &nbsp; My Story</button><button type="button" data-view="episodes" onclick="s2aNavigate('episodes')">▤ &nbsp; Episodes</button><button type="button" data-view="characters" onclick="s2aNavigate('characters')">♙ &nbsp; Characters</button><button type="button" data-view="board" onclick="s2aNavigate('board')">▦ &nbsp; Storyboard</button><button type="button" data-view="preview" onclick="s2aNavigate('preview')">▶ &nbsp; Preview</button><button type="button" data-view="projects" onclick="s2aNavigate('projects')">▣ &nbsp; My Projects</button>
 </nav><div class="side-note"><b>YOUR CREATIVE STUDIO</b><p>Build your story one scene at a time. Your work is saved in this browser.</p></div></aside>
 <main class="main">
 <header class="top"><button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" onclick="var d=document.getElementById('sideDrawer'),b=document.getElementById('drawerBackdrop');d.classList.toggle('open');b.classList.toggle('show');this.setAttribute('aria-expanded',d.classList.contains('open'))">☰</button><div class="top-copy"><div class="eyebrow">Your imagination, your world</div><h1 id="pageTitle">Create your anime</h1><p id="pageSub">Start with a story. Shape it into an episode.</p></div><span class="status" id="authBadge">✦ Free studio</span></header>
