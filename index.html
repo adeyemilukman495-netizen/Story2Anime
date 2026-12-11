@@ -32,17 +32,29 @@
 </main></div><div class="drawer-backdrop" id="drawerBackdrop" aria-label="Close navigation" onclick="document.getElementById('sideDrawer').classList.remove('open');this.classList.remove('show');document.getElementById('menuToggle').setAttribute('aria-expanded','false')"></div><div class="toast" id="toast"></div>
 <script>
 (function(){
- function setupMenu(){
+ function setupNavigation(){
   const drawer=document.getElementById("sideDrawer"),backdrop=document.getElementById("drawerBackdrop"),menu=document.getElementById("menuToggle");
   if(!drawer||!backdrop||!menu)return;
-  function open(){drawer.classList.add("open");backdrop.classList.add("show");menu.setAttribute("aria-expanded","true");document.body.classList.add("drawer-open")}
-  function close(){drawer.classList.remove("open");backdrop.classList.remove("show");menu.setAttribute("aria-expanded","false");document.body.classList.remove("drawer-open")}
-  menu.addEventListener("click",function(){if(drawer.classList.contains("open")){open()}else{close()}});
+  const pageLabels={story:["Create your anime","Start with a story. Shape it into an episode."],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
+  function close(){drawer.classList.remove("open");backdrop.classList.remove("show");menu.setAttribute("aria-expanded","false")}
+  function open(){drawer.classList.add("open");backdrop.classList.add("show");menu.setAttribute("aria-expanded","true")}
+  menu.addEventListener("click",function(){drawer.classList.contains("open")?close():open()});
   backdrop.addEventListener("click",close);
-  drawer.querySelectorAll("[data-view]").forEach(function(link){link.addEventListener("click",close)});
+  drawer.addEventListener("click",function(event){
+   const button=event.target.closest("button[data-view]");
+   if(!button)return;
+   const target=document.getElementById(button.dataset.view);
+   if(!target)return;
+   drawer.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===button));
+   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x===target));
+   const label=pageLabels[button.dataset.view];
+   if(label){document.getElementById("pageTitle").textContent=label[0];document.getElementById("pageSub").textContent=label[1]}
+   close();
+   if(button.dataset.view==="projects")document.dispatchEvent(new CustomEvent("s2a-open-projects"));
+  });
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupMenu);else setupMenu();
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupNavigation);else setupNavigation();
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
