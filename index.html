@@ -370,29 +370,38 @@ document.addEventListener("click",async e=>{
 $("generateAI").onclick=async()=>{
   const story=$("storyText").value.trim();
   if(story.length<30){$("aiStatus").textContent="Add your story first (at least 30 characters).";return}
-  if(!currentSession){$("aiStatus").textContent="Sign in from Account before using Gemini.";document.querySelector('[data-view="account"]').click();return}
-  $("generateAI").disabled=true;$("aiStatus").textContent="Building your episode outline…";
+  if(!currentSession){$("aiStatus").textContent="Sign in from Account before using AI story generation.";document.querySelector('[data-view="account"]').click();return}
+  const button=$("generateAI");
+  button.disabled=true;
+  $("aiStatus").textContent="Building your episode outline with Gemini…";
   const prompt="You are a careful anime story editor. Turn the user's original story into a concise episode outline. Respect the story; do not invent major plot twists. Return ONLY valid JSON with this shape: {\"episodes\":[{\"title\":string,\"summary\":string}]} Create 2 to 6 episodes as appropriate. Title: "+($("title").value||"Untitled anime")+". Visual style: "+$("style").value+". Genre: "+$("genre").value+". Mood: "+$("mood").value+". Story: "+story;
-  let result=null, provider="Gemini", lastError=null;
-  const gemini=await supabaseClient.functions.invoke("story2anime-gemini",{body:{prompt}});
-  result=gemini.data;lastError=gemini.error;
-  if(lastError){
-    $("aiStatus").textContent="Gemini is unavailable. Trying the Groq backup…";
-    const groq=await supabaseClient.functions.invoke("story2anime-groq",{body:{prompt,model:"openai/gpt-oss-120b",max_completion_tokens:2048}});
-    result=groq.data;lastError=groq.error;provider="Groq";
-  }
-  $("generateAI").disabled=false;
-  if(lastError){$("aiStatus").textContent="AI generation failed. Gemini and Groq could not complete the request. Check that both API keys are configured in Supabase.";return}
+  let provider="Gemini";
   try{
-    const raw=String(result?.text||"").replace(/^\s*[\x60]{3}(?:json)?/i,"").replace(/[\x60]{3}\s*$/,"");
+    let result=null;
+    const gemini=await supabaseClient.functions.invoke("story2anime-gemini",{body:{prompt}});
+    result=gemini.data;
+    if(gemini.error){
+      provider="Groq backup";
+      $("aiStatus").textContent="Gemini is unavailable. Trying the Groq backup…";
+      const groq=await supabaseClient.functions.invoke("story2anime-groq",{body:{prompt,model:"openai/gpt-oss-120b",max_completion_tokens:2048}});
+      if(groq.error)throw new Error("Gemini: "+(gemini.error.message||"unavailable")+" · Groq: "+(groq.error.message||"unavailable"));
+      result=groq.data;
+    }
+    if(!result||typeof result.text!=="string"||!result.text.trim())throw new Error(provider+" returned an empty response.");
+    const raw=result.text.replace(/^\s*[\x60]{3}(?:json)?/i,"").replace(/[\x60]{3}\s*$/,"").trim();
     const parsed=JSON.parse(raw);
-    if(!Array.isArray(parsed.episodes)||!parsed.episodes.length)throw new Error("No episodes returned.");
+    if(!Array.isArray(parsed.episodes)||!parsed.episodes.length)throw new Error("The AI response did not contain an episode list.");
     data.title=$("title").value.trim()||"Untitled anime";
     data.story=story;data.style=$("style").value;data.genre=$("genre").value;data.mood=$("mood").value;
     data.episodes=parsed.episodes.slice(0,10).map((ep,i)=>({id:Date.now()+i,title:String(ep.title||"Episode "+(i+1)),summary:String(ep.summary||"")}));
-    persist();render();$("aiStatus").textContent=provider+" created "+data.episodes.length+" episodes. Review and edit them any time.";
+    persist();render();
+    $("aiStatus").textContent=provider+" created "+data.episodes.length+" episodes. Review and edit them any time.";
     document.querySelector('[data-view="episodes"]').click();
-  }catch(err){$("aiStatus").textContent=provider+" replied, but the outline wasn't valid JSON. Try again. "+err.message}
+  }catch(err){
+    $("aiStatus").textContent="AI episode generation did not complete: "+(err?.message||"Unknown error")+". Your story is still saved; you can retry or use the local outline button.";
+  }finally{
+    button.disabled=false;
+  }
 };
 supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 refreshAuth();
