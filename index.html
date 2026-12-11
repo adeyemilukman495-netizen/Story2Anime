@@ -24,7 +24,7 @@
 </section>
 <section class="view" id="episodes"><div class="card"><div class="row"><h3>Episode list</h3><button class="secondary" id="addEpisode">＋ Add episode</button></div><div id="episodeList" class="empty">Create an outline from your story to see episodes here.</div></div></section>
 <section class="view" id="characters"><div class="grid"><div class="card"><h3>Character creator</h3><div class="field"><label>CHARACTER NAME</label><input id="charName" placeholder="Character name"></div><div class="field"><label>ROLE</label><select id="charRole"><option>Main character</option><option>Rival</option><option>Friend</option><option>Mentor</option><option>Antagonist</option><option>Supporting character</option></select></div><div class="field"><label>APPEARANCE</label><textarea id="charLook" placeholder="Hair, eyes, build, distinctive features..."></textarea></div><div class="field"><label>OUTFIT</label><input id="charOutfit" placeholder="Describe their clothing and accessories"></div><div class="field"><label>PERSONALITY</label><input id="charPersonality" placeholder="Brave, reserved, witty..."></div><button id="addCharacter">Add character</button></div><div class="card"><h3>Your cast</h3><div id="characterList" class="empty">Your characters will appear here.</div></div></div></section>
-<section class="view" id="board"><div class="card"><div class="row"><h3>Episode scene builder</h3><button class="secondary" id="buildEpisodeScenes">Build Episode 1 scenes</button><button class="ghost" id="addScene">＋ Add scene</button></div><p class="muted small">Create the still pictures first, review each one, and approve it before moving to animation.</p><p class="muted small">Turn episode moments into visual directions. You can edit each scene.</p><div class="card" id="spriteLibrary"><h3>Character animation library</h3><p class="muted small">Import a character ZIP pack. Story2Anime reads its PNG sprite sheets and JSON frame maps, then lets you attach an animation to a storyboard scene.</p><div class="field"><label>IMPORT CHARACTER ZIP PACKS</label><input id="s2aPackZip" type="file" accept=".zip,application/zip" multiple><p class="muted small">You can select more than one ZIP. Imported assets are stored in this browser on this device.</p></div><div class="grid"><div class="field"><label>CHARACTER</label><select id="s2aPixelCharacter"><option value="">Import a pack first</option></select></div><div class="field"><label>ANIMATION</label><select id="s2aPixelAction"><option value="">Choose a character first</option></select></div></div><div class="field"><label>ASSIGN TO STORYBOARD SCENE</label><select id="s2aTargetScene"><option value="">Create a scene first</option></select></div><div class="row"><button class="secondary" id="s2aPreviewPixel" type="button">▶ Preview animation</button><button id="s2aUsePixel" type="button">＋ Assign to scene</button></div><p id="s2aPackStatus" class="muted small" aria-live="polite">No character packs imported yet.</p></div><div id="sceneList" class="empty">Create episodes first, then add storyboard scenes.</div></div></section>
+<section class="view" id="board"><div class="card"><div class="row"><h3>Episode scene builder</h3><button class="secondary" id="buildEpisodeScenes">Build Episode 1 scenes</button><button class="ghost" id="addScene">＋ Add scene</button></div><p class="muted small">Create the still pictures first, review each one, and approve it before moving to animation.</p><p class="muted small">Turn episode moments into visual directions. You can edit each scene.</p><div class="card" id="spriteLibrary"><h3>Character animation library</h3><p class="muted small">Four character packs are included with Story2Anime. They load automatically for every user — no ZIP import is needed.</p><div class="item"><strong>Bundled characters</strong><p>Forest Archer · Cyberpunk Ninja · Cozy Witch · Pixel Knight</p><p class="muted small">Choose a character and animation below, then assign it to a scene.</p></div><div class="grid"><div class="field"><label>CHARACTER</label><select id="s2aPixelCharacter"><option value="">Import a pack first</option></select></div><div class="field"><label>ANIMATION</label><select id="s2aPixelAction"><option value="">Choose a character first</option></select></div></div><div class="field"><label>ASSIGN TO STORYBOARD SCENE</label><select id="s2aTargetScene"><option value="">Create a scene first</option></select></div><div class="row"><button class="secondary" id="s2aPreviewPixel" type="button">▶ Preview animation</button><button id="s2aUsePixel" type="button">＋ Assign to scene</button></div><p id="s2aPackStatus" class="muted small" aria-live="polite">No character packs imported yet.</p></div><div id="sceneList" class="empty">Create episodes first, then add storyboard scenes.</div></div></section>
 <section class="view" id="preview"><div class="card"><h3>Scene preview</h3><p class="muted small">A simple animatic preview using browser animation and speech. It is not full rendered anime footage.</p><div class="scene-stage" id="stage"><img id="previewImage" alt="Approved anime scene" hidden><img id="characterOverlay" class="character-overlay" alt="Character animation layer" hidden><div class="scene-art" id="sceneArt">🌌</div><div class="scene-caption" id="sceneCaption">Your scene preview will appear here.</div><div class="scene-dialogue" id="sceneDialogue" hidden></div><canvas id="s2aSpriteCanvas" class="s2a-sprite-canvas" width="256" height="256" hidden></canvas></div><div class="episode-progress-wrap"><div class="row"><span class="muted small" id="episodeProgressLabel">Episode not playing</span><span class="muted small" id="episodeProgressCount">0 / 0</span></div><progress id="episodeProgress" value="0" max="1"></progress></div><p class="muted small">Episode playback uses your approved pictures with free camera motion and transitions. It does not create new character poses or AI-generated walking/fighting.</p><div class="row" style="margin-top:14px"><button id="playScene">▶ Play scene</button><button id="playEpisode">▶ Play approved episode</button><button class="secondary" id="speakScene">🔊 Read dialogue</button><button class="ghost" id="stopScene">Stop</button></div><div class="row"><button class="secondary" id="prevScene">← Previous</button><button class="secondary" id="nextScene">Next →</button></div><div class="field"><label>CHARACTER LAYER MOTION</label><select id="characterMotion"><option value="char-bob">Gentle character movement</option><option value="char-slide">Move across the scene</option><option value="char-pulse">Subtle action emphasis</option><option value="char-hover">Floating / hovering</option></select><p class="muted small">Use a full-colour anime character PNG with a transparent background. Pixel-art sprite packs are optional and are not required for this character layer.</p></div><div class="grid"><div class="field"><label>CAMERA MOTION</label><select id="motionStyle"><option value="zoom-in">Cinematic zoom in</option><option value="zoom-out">Cinematic zoom out</option><option value="pan-left">Pan left</option><option value="pan-right">Pan right</option><option value="float">Gentle float</option></select></div><div class="field"><label>SCENE TRANSITION</label><select id="transitionStyle"><option value="fade">Fade</option><option value="slide">Slide</option><option value="cut">Cinematic cut</option></select></div></div><div class="field"><label>SELECT SCENE</label><select id="previewSelect"></select></div><p class="muted small" id="playbackStatus">Approve scene pictures in Storyboard, then play your episode here.</p></div></section>
 <section class="view" id="projects"><div class="card"><h3>Cloud account</h3><p class="muted small">Sign in to keep your projects in your Story2Anime cloud space. Your password is handled by Supabase Authentication.</p><div class="grid"><div class="field"><label>EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div></div><div class="row"><button id="signInButton">Sign in</button><button class="secondary" id="signUpButton">Create account</button><button class="ghost" id="signOutButton" hidden>Sign out</button></div><p id="authStatus" class="muted small">Not signed in. Your browser-saved projects still work.</p></div><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save on this device</button><button id="saveCloudProject">Save to cloud</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
 <div class="footer">Story2Anime · Prototype 0.1 · Your projects stay in this browser unless you export them.</div>
@@ -193,7 +193,6 @@ refreshAuth();
 load();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
 (()=> {
  const DB="story2anime-sprite-library", STORE="animations";
@@ -210,23 +209,45 @@ load();
    const names=Object.values(atlas.animations||{})[0]||Object.keys(atlas.frames||{});
    return names.map(name=>{const entry=atlas.frames[name];if(!entry)return null;return {name,frame:entry.frame||entry,duration:Number(entry.duration)||100}}).filter(x=>x&&x.frame&&Number.isFinite(x.frame.w)&&Number.isFinite(x.frame.h));
  }
- async function importZip(file){
-   if(!window.JSZip)throw new Error("ZIP support could not load. Reopen Story2Anime with an internet connection.");
-   const zip=await JSZip.loadAsync(file), paths=Object.keys(zip.files).filter(n=>/\.json$/i.test(n)&&!zip.files[n].dir&&!/(^|\/)(qa|godot)\//i.test(n));
-   let count=0;
-   for(const path of paths){
-     const pngPath=path.replace(/\.json$/i,".png"),pngFile=zip.files[pngPath];if(!pngFile)continue;
-     let atlas;try{atlas=JSON.parse(await zip.files[path].async("text"))}catch{continue}
-     const list=animationFrames(atlas);if(!list.length)continue;
-     const base=path.split("/").pop().replace(/\.json$/i,""),folder=path.split("/").filter(Boolean)[0]||base;
-     const characterId=folder.toLowerCase().replace(/[^a-z0-9-]/g,"-"),prefix=folder.toLowerCase()+"-";
-     const action=base.toLowerCase().startsWith(prefix)?base.slice(folder.length+1):base.split("-").slice(-1)[0];
-     const png=await pngFile.async("blob"),id=characterId+"::"+action.toLowerCase();
-     await putAsset({id,characterId,characterName:pretty(folder),actionName:pretty(action),frames:list,png,loop:atlas.meta?.loop!==false,fps:Number(atlas.meta?.fps)||12});
-     count++;
+ const bundledPacks=[
+  ["forest-archer","Forest Archer",["idle","run","shoot","dodge","hurt"]],
+  ["cyberpunk-ninja","Cyberpunk Ninja",["idle","run","jump","slash","hurt","death"]],
+  ["cozy-witch","Cozy Witch",["idle","walk","cast","brew","hurt"]],
+  ["pixel-knight","Pixel Knight",["idle","walk","attack","block","death"]]
+ ];
+ async function loadBundledPacks(){
+   const existing=await allAssets(),known=new Set(existing.map(a=>a.id));
+   const jobs=[];
+   for(const [characterId,characterName,actions] of bundledPacks){
+     for(const action of actions){
+       const id=characterId+"::"+action;
+       if(known.has(id))continue;
+       jobs.push((async()=>{
+         const path="assets/characters/"+characterId+"-"+action+".png";
+         const response=await fetch(path);
+         if(!response.ok)throw new Error("Could not load "+characterName+" "+action+" sprite sheet.");
+         const blob=await response.blob(),url=URL.createObjectURL(blob),img=new Image();
+         img.src=url;
+         try{await img.decode()}finally{URL.revokeObjectURL(url)}
+         const columns=8,cellW=img.naturalWidth/columns,cellH=cellW,rows=Math.floor(img.naturalHeight/cellH);
+         if(!cellW||!rows)throw new Error("Unsupported sprite sheet: "+path);
+         const scan=document.createElement("canvas");scan.width=img.naturalWidth;scan.height=img.naturalHeight;
+         const scanCtx=scan.getContext("2d",{willReadFrequently:true});scanCtx.drawImage(img,0,0);
+         const frames=[];
+         for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+           const px=scanCtx.getImageData(Math.round(x*cellW),Math.round(y*cellH),Math.floor(cellW),Math.floor(cellH)).data;
+           let visible=false;for(let p=3;p<px.length;p+=4){if(px[p]>0){visible=true;break}}
+           if(visible)frames.push({name:String(frames.length),frame:{x:Math.round(x*cellW),y:Math.round(y*cellH),w:Math.floor(cellW),h:Math.floor(cellH)},duration:action==="idle"||action==="walk"||action==="run"?100:85});
+         }
+         if(!frames.length)throw new Error("No animation frames found in "+path);
+         const oneShot=["shoot","dodge","hurt","slash","death","attack","block","cast","brew"].includes(action);
+         await putAsset({id,characterId,characterName,actionName:pretty(action),frames,png:blob,loop:!oneShot,fps:12});
+       })());
+     }
    }
-   if(!count)throw new Error("No supported sprite PNG + JSON animation pairs were found in "+file.name+".");
-   return count;
+   let completed=0;
+   for(const job of jobs){await job;completed++;$s("s2aPackStatus").textContent="Loading built-in character animations… "+completed+"/"+jobs.length}
+   $s("s2aPackStatus").textContent="Built-in character library ready. All four characters are available.";
  }
  async function refresh(){
    const assets=await allAssets(),packs=new Map();
@@ -281,16 +302,10 @@ load();
    $s("s2aPackStatus").textContent=asset.characterName+" · "+asset.actionName+" assigned to "+(data.scenes[sceneIndex].title||"Scene "+(sceneIndex+1))+".";
    if(typeof toast==="function")toast("Character animation assigned to scene.");
  }
- $s("s2aPackZip").addEventListener("change",async e=>{
-   const files=[...(e.target.files||[])];if(!files.length)return;
-   try{let total=0;for(const f of files){$s("s2aPackStatus").textContent="Importing "+f.name+"…";total+=await importZip(f)}await refresh();$s("s2aPackStatus").textContent="Imported "+total+" animations from "+files.length+" ZIP file(s).";if(typeof toast==="function")toast("Character packs imported.");}
-   catch(err){$s("s2aPackStatus").textContent="Import failed: "+(err.message||"Unknown error")}
-   e.target.value="";
- });
  $s("s2aPreviewPixel").addEventListener("click",()=>preview().catch(e=>$s("s2aPackStatus").textContent=e.message));
  $s("s2aUsePixel").addEventListener("click",()=>assign().catch(e=>$s("s2aPackStatus").textContent=e.message));
  window.S2ASprite={stop,playForScene:id=>{if(id)play(id).catch(e=>$s("s2aPackStatus").textContent=e.message);else stop()},refresh};
- openDB().then(refresh).catch(e=>$s("s2aPackStatus").textContent="Character storage unavailable: "+e.message);
+ openDB().then(loadBundledPacks).then(refresh).catch(e=>$s("s2aPackStatus").textContent="Character library could not load: "+e.message);
 })();
 </script>
 </body></html>
