@@ -53,6 +53,7 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentSession=null;
 const $=id=>document.getElementById(id);
 const drawer=$("sideDrawer"),backdrop=$("drawerBackdrop"),menu=$("menuToggle");
+drawer.querySelectorAll("[data-view]").forEach(function(item){item.addEventListener("click",function(){drawer.classList.remove("open");backdrop.classList.remove("show");menu.setAttribute("aria-expanded","false")},true)});
 function openDrawer(){drawer.classList.add("open");backdrop.classList.add("show");menu.setAttribute("aria-expanded","true")}
 function closeDrawer(){drawer.classList.remove("open");backdrop.classList.remove("show");menu.setAttribute("aria-expanded","false")}
 
