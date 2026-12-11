@@ -473,7 +473,7 @@ syncDirectorProjectName();
 <script>
 (()=> {
  const DB="story2anime-sprite-library", STORE="animations";
- let db=null, raf=0, image=null, frames=[], index=0, elapsed=0, lastTimestamp=0, loop=true, selectedAsset=null;
+ let db=null, raf=0, image=null, imageUrl=null, playbackGeneration=0, frames=[], index=0, elapsed=0, lastTimestamp=0, loop=true, selectedAsset=null;
  const $s=id=>document.getElementById(id), canvas=$s("s2aSpriteCanvas"),ctx=canvas.getContext("2d");
  const request=window.requestAnimationFrame.bind(window), cancel=window.cancelAnimationFrame.bind(window);
  function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE,{keyPath:"id"})};q.onsuccess=()=>{db=q.result;resolve()};q.onerror=()=>reject(q.error)})}
@@ -551,10 +551,12 @@ syncDirectorProjectName();
    ctx.imageSmoothingEnabled=false;ctx.drawImage(image,f.x,f.y,f.w,f.h,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
  }
  function stop(){
-   if(raf)cancel(raf);raf=0;frames=[];elapsed=0;lastTimestamp=0;index=0;
+   playbackGeneration++;
+   if(raf)cancel(raf);raf=0;frames=[];elapsed=0;lastTimestamp=0;index=0;selectedAsset=null;
    if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height);
    canvas.hidden=true;canvas.style.left="50%";canvas.style.top="52%";canvas.style.width="42%";
-   if(image){URL.revokeObjectURL(image.src);image=null}
+   if(imageUrl){URL.revokeObjectURL(imageUrl);imageUrl=null}
+   if(image){image.onload=null;image.onerror=null;image.src="";image=null}
  }
  function tick(ts){
    if(!frames.length)return;
@@ -573,10 +575,22 @@ syncDirectorProjectName();
    raf=request(tick);
  }
  async function play(id){
-   stop();const asset=await getAsset(id);if(!asset)throw new Error("That animation is no longer stored. Import its ZIP pack again.");
-   selectedAsset=asset;image=new Image();image.src=URL.createObjectURL(asset.png);
-   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("Could not read the sprite sheet image."))});
-   frames=asset.frames;loop=asset.loop;index=0;elapsed=0;lastTimestamp=0;canvas.hidden=false;draw();raf=request(tick);
+   stop();
+   const generation=playbackGeneration;
+   const asset=await getAsset(id);
+   if(generation!==playbackGeneration)return;
+   if(!asset)throw new Error("That animation is no longer stored. Import its ZIP pack again.");
+   if(!asset.png||!Array.isArray(asset.frames)||!asset.frames.length)throw new Error("This animation has no usable image frames. Import its character pack again.");
+   const url=URL.createObjectURL(asset.png),spriteImage=new Image();
+   try{
+     spriteImage.src=url;
+     if(typeof spriteImage.decode==="function")await spriteImage.decode();
+     else await new Promise((resolve,reject)=>{spriteImage.onload=resolve;spriteImage.onerror=()=>reject(new Error("Could not read the sprite sheet image."))});
+   }catch(error){URL.revokeObjectURL(url);throw new Error("Could not read the sprite sheet image. Try importing the character pack again.");}
+   if(generation!==playbackGeneration){URL.revokeObjectURL(url);return}
+   const validFrames=asset.frames.filter(f=>f&&f.frame&&Number.isFinite(f.frame.x)&&Number.isFinite(f.frame.y)&&Number.isFinite(f.frame.w)&&Number.isFinite(f.frame.h)&&f.frame.w>0&&f.frame.h>0);
+   if(!validFrames.length){URL.revokeObjectURL(url);throw new Error("This animation contains no valid frames. Import its character pack again.");}
+   selectedAsset=asset;image=spriteImage;imageUrl=url;frames=validFrames;loop=asset.loop!==false;index=0;elapsed=0;lastTimestamp=0;canvas.hidden=false;draw();raf=request(tick);
  }
  async function preview(){const id=$s("s2aPixelAction").value;if(!id)throw new Error("Choose a character and animation first.");await play(id);$s("s2aPackStatus").textContent="Previewing "+selectedAsset.characterName+" · "+selectedAsset.actionName+"."}
  async function assign(){
