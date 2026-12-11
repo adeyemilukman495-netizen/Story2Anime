@@ -248,6 +248,6 @@ $p("s2aUsePixel").addEventListener("click",async()=>{const id=$p("s2aPixelAction
 document.getElementById("playEpisode").addEventListener("click",()=>{if(typeof data!=="undefined"&&data.pixelAnimationId){setTimeout(()=>{getAsset(data.pixelAnimationId).then(a=>{if(!a)return;stop();loadAnimation(a.id).then(()=>raf=requestAnimationFrame(tick)).catch(()=>{})})},0)}});
 document.getElementById("playScene").addEventListener("click",()=>{if(typeof data!=="undefined"&&data.pixelAnimationId){setTimeout(()=>getAsset(data.pixelAnimationId).then(a=>{if(!a)return;stop();loadAnimation(a.id).then(()=>raf=requestAnimationFrame(tick)).catch(()=>{})}),0)}});
 document.getElementById("stopScene").addEventListener("click",stop);
-openDB().then(refreshLibrary).catch(e=>$p("s2aPackStatus").textContent="Local character storage unavailable: "+e.message);
+openDB().then(async()=>{await refreshLibrary();if(typeof data!=="undefined"&&data.pixelAnimationId){const a=await getAsset(data.pixelAnimationId);if(a){$p("s2aPixelCharacter").value=a.characterId;const packAssets=await allAssets();$p("s2aPixelAction").innerHTML=packAssets.filter(x=>x.characterId===a.characterId).map(x=>"<option value=\""+x.id+"\">"+x.actionName+"</option>").join("");$p("s2aPixelAction").value=a.id;await loadAnimation(a.id);raf=requestAnimationFrame(tick)}}}).catch(e=>$p("s2aPackStatus").textContent="Local character storage unavailable: "+e.message);
 })();
 </script></body></html>
