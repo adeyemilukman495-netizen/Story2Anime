@@ -24,7 +24,7 @@
 </section>
 <section class="view" id="episodes"><div class="card"><div class="row"><h3>Episode list</h3><button class="secondary" id="addEpisode">＋ Add episode</button></div><div id="episodeList" class="empty">Create an outline from your story to see episodes here.</div></div></section>
 <section class="view" id="characters"><div class="grid"><div class="card"><h3>Character creator</h3><div class="field"><label>CHARACTER NAME</label><input id="charName" placeholder="Character name"></div><div class="field"><label>ROLE</label><select id="charRole"><option>Main character</option><option>Rival</option><option>Friend</option><option>Mentor</option><option>Antagonist</option><option>Supporting character</option></select></div><div class="field"><label>APPEARANCE</label><textarea id="charLook" placeholder="Hair, eyes, build, distinctive features..."></textarea></div><div class="field"><label>OUTFIT</label><input id="charOutfit" placeholder="Describe their clothing and accessories"></div><div class="field"><label>PERSONALITY</label><input id="charPersonality" placeholder="Brave, reserved, witty..."></div><button id="addCharacter">Add character</button></div><div class="card"><h3>Your cast</h3><div id="characterList" class="empty">Your characters will appear here.</div></div></div></section>
-<section class="view" id="board"><div class="card"><div class="row"><h3>Episode scene builder</h3><button class="secondary" id="buildEpisodeScenes">Build Episode 1 scenes</button><button class="ghost" id="addScene">＋ Add scene</button></div><p class="muted small">Create the still pictures first, review each one, and approve it before moving to animation.</p><p class="muted small">Turn episode moments into visual directions. You can edit each scene.</p><div id="sceneList" class="empty">Create episodes first, then add storyboard scenes.</div></div></section>
+<section class="view" id="board"><div class="card"><div class="row"><h3>Episode scene builder</h3><button class="secondary" id="buildEpisodeScenes">Build Episode 1 scenes</button><button class="ghost" id="addScene">＋ Add scene</button></div><p class="muted small">Create the still pictures first, review each one, and approve it before moving to animation.</p><p class="muted small">Turn episode moments into visual directions. You can edit each scene.</p><div class="card" id="spriteLibrary"><h3>Character animation library</h3><p class="muted small">Import a character ZIP pack. Story2Anime reads its PNG sprite sheets and JSON frame maps, then lets you attach an animation to a storyboard scene.</p><div class="field"><label>IMPORT CHARACTER ZIP PACKS</label><input id="s2aPackZip" type="file" accept=".zip,application/zip" multiple><p class="muted small">You can select more than one ZIP. Imported assets are stored in this browser on this device.</p></div><div class="grid"><div class="field"><label>CHARACTER</label><select id="s2aPixelCharacter"><option value="">Import a pack first</option></select></div><div class="field"><label>ANIMATION</label><select id="s2aPixelAction"><option value="">Choose a character first</option></select></div></div><div class="field"><label>ASSIGN TO STORYBOARD SCENE</label><select id="s2aTargetScene"><option value="">Create a scene first</option></select></div><div class="row"><button class="secondary" id="s2aPreviewPixel" type="button">▶ Preview animation</button><button id="s2aUsePixel" type="button">＋ Assign to scene</button></div><p id="s2aPackStatus" class="muted small" aria-live="polite">No character packs imported yet.</p></div><div id="sceneList" class="empty">Create episodes first, then add storyboard scenes.</div></div></section>
 <section class="view" id="preview"><div class="card"><h3>Scene preview</h3><p class="muted small">A simple animatic preview using browser animation and speech. It is not full rendered anime footage.</p><div class="scene-stage" id="stage"><img id="previewImage" alt="Approved anime scene" hidden><img id="characterOverlay" class="character-overlay" alt="Character animation layer" hidden><div class="scene-art" id="sceneArt">🌌</div><div class="scene-caption" id="sceneCaption">Your scene preview will appear here.</div><div class="scene-dialogue" id="sceneDialogue" hidden></div><canvas id="s2aSpriteCanvas" class="s2a-sprite-canvas" width="256" height="256" hidden></canvas></div><div class="episode-progress-wrap"><div class="row"><span class="muted small" id="episodeProgressLabel">Episode not playing</span><span class="muted small" id="episodeProgressCount">0 / 0</span></div><progress id="episodeProgress" value="0" max="1"></progress></div><p class="muted small">Episode playback uses your approved pictures with free camera motion and transitions. It does not create new character poses or AI-generated walking/fighting.</p><div class="row" style="margin-top:14px"><button id="playScene">▶ Play scene</button><button id="playEpisode">▶ Play approved episode</button><button class="secondary" id="speakScene">🔊 Read dialogue</button><button class="ghost" id="stopScene">Stop</button></div><div class="row"><button class="secondary" id="prevScene">← Previous</button><button class="secondary" id="nextScene">Next →</button></div><div class="field"><label>CHARACTER LAYER MOTION</label><select id="characterMotion"><option value="char-bob">Gentle character movement</option><option value="char-slide">Move across the scene</option><option value="char-pulse">Subtle action emphasis</option><option value="char-hover">Floating / hovering</option></select><p class="muted small">For separate character movement, upload a transparent PNG character cut-out to that scene in Storyboard.</p></div><div class="grid"><div class="field"><label>CAMERA MOTION</label><select id="motionStyle"><option value="zoom-in">Cinematic zoom in</option><option value="zoom-out">Cinematic zoom out</option><option value="pan-left">Pan left</option><option value="pan-right">Pan right</option><option value="float">Gentle float</option></select></div><div class="field"><label>SCENE TRANSITION</label><select id="transitionStyle"><option value="fade">Fade</option><option value="slide">Slide</option><option value="cut">Cinematic cut</option></select></div></div><div class="field"><label>SELECT SCENE</label><select id="previewSelect"></select></div><p class="muted small" id="playbackStatus">Approve scene pictures in Storyboard, then play your episode here.</p></div></section>
 <section class="view" id="projects"><div class="card"><h3>Cloud account</h3><p class="muted small">Sign in to keep your projects in your Story2Anime cloud space. Your password is handled by Supabase Authentication.</p><div class="grid"><div class="field"><label>EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div></div><div class="row"><button id="signInButton">Sign in</button><button class="secondary" id="signUpButton">Create account</button><button class="ghost" id="signOutButton" hidden>Sign out</button></div><p id="authStatus" class="muted small">Not signed in. Your browser-saved projects still work.</p></div><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save on this device</button><button id="saveCloudProject">Save to cloud</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
 <div class="footer">Story2Anime · Prototype 0.1 · Your projects stay in this browser unless you export them.</div>
@@ -91,8 +91,8 @@ document.addEventListener("change",e=>{const f=e.target;if(f.dataset.characterUp
 document.addEventListener("click",e=>{const t=e.target;if(t.dataset.delEp!==undefined){data.episodes.splice(+t.dataset.delEp,1);persist();render()}if(t.dataset.delChar!==undefined){data.characters.splice(+t.dataset.delChar,1);persist();render()}if(t.dataset.delScene!==undefined){data.scenes.splice(+t.dataset.delScene,1);persist();render()}if(t.dataset.ep!==undefined){const i=+t.dataset.ep,v=prompt("Episode title",data.episodes[i].title);if(v){data.episodes[i].title=v;persist();render()}}});
 let episodeTimer=null;let episodeQueue=[];let episodePosition=0;
 function updatePreview(){const i=+$("previewSelect").value,s=data.scenes[i];const layer=$("characterOverlay");if(s?.characterLayer){layer.src=s.characterLayer;layer.hidden=false;layer.className="character-overlay "+$("characterMotion").value}else{layer.removeAttribute("src");layer.hidden=true;layer.className="character-overlay"}$("sceneArt").textContent=s?.emoji||"🌌";$("sceneCaption").textContent=s?.description||"Your scene preview will appear here.";const img=$("previewImage");if(s?.imageData&&s.approved){img.src=s.imageData;img.hidden=false;$("sceneArt").hidden=true}else{img.removeAttribute("src");img.hidden=true;$("sceneArt").hidden=false}const dialogue=$("sceneDialogue");dialogue.textContent=s?.dialogue||"";dialogue.hidden=!s?.dialogue;$("playbackStatus").textContent=s?(s.approved?"Picture approved · ready for motion":"This scene picture must be approved before episode playback."):"Add scenes in Storyboard to begin.";}
-function stopPlayback(){if(episodeTimer){clearTimeout(episodeTimer);episodeTimer=null}episodeQueue=[];episodePosition=0;$("stage").classList.remove("playing");$("previewImage").className="";$("episodeProgress").value=0;$("episodeProgress").max=1;$("episodeProgressCount").textContent="0 / 0";$("episodeProgressLabel").textContent="Episode not playing";if("speechSynthesis"in window)speechSynthesis.cancel()}
-function playCurrent(){const i=+$("previewSelect").value,s=data.scenes[i];if(!s||!s.imageData||!s.approved){toast("Approve this scene picture first.");return false}const stage=$("stage"),img=$("previewImage");stage.classList.remove("playing");img.className="";void stage.offsetWidth;img.classList.add("motion-"+$("motionStyle").value);const layer=$("characterOverlay");layer.className="character-overlay "+$("characterMotion").value;layer.hidden=!s.characterLayer;stage.classList.add("playing");const transition=$("transitionStyle").value;if(transition!=="cut"){stage.classList.remove("transition-fade","transition-slide");void stage.offsetWidth;stage.classList.add("transition-"+transition)}$("sceneCaption").textContent=s.description||s.title;$("sceneDialogue").textContent=s.dialogue||"";$("sceneDialogue").hidden=!s.dialogue;$("playbackStatus").textContent="Playing: "+s.title;if("speechSynthesis"in window&&s.dialogue){speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.dialogue);utterance.rate=0.95;speechSynthesis.speak(utterance)}return true}
+function stopPlayback(){if(window.S2ASprite)window.S2ASprite.stop();if(episodeTimer){clearTimeout(episodeTimer);episodeTimer=null}episodeQueue=[];episodePosition=0;$("stage").classList.remove("playing");$("previewImage").className="";$("episodeProgress").value=0;$("episodeProgress").max=1;$("episodeProgressCount").textContent="0 / 0";$("episodeProgressLabel").textContent="Episode not playing";if("speechSynthesis"in window)speechSynthesis.cancel()}
+function playCurrent(){const i=+$("previewSelect").value,s=data.scenes[i];if(!s||!s.imageData||!s.approved){toast("Approve this scene picture first.");return false}if(window.S2ASprite)window.S2ASprite.stop();const stage=$("stage"),img=$("previewImage");stage.classList.remove("playing");img.className="";void stage.offsetWidth;img.classList.add("motion-"+$("motionStyle").value);const layer=$("characterOverlay");layer.className="character-overlay "+$("characterMotion").value;layer.hidden=!s.characterLayer;stage.classList.add("playing");if(s.pixelAnimationId&&window.S2ASprite)window.S2ASprite.playForScene(s.pixelAnimationId);const transition=$("transitionStyle").value;if(transition!=="cut"){stage.classList.remove("transition-fade","transition-slide");void stage.offsetWidth;stage.classList.add("transition-"+transition)}$("sceneCaption").textContent=s.description||s.title;$("sceneDialogue").textContent=s.dialogue||"";$("sceneDialogue").hidden=!s.dialogue;$("playbackStatus").textContent="Playing: "+s.title;if("speechSynthesis"in window&&s.dialogue){speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.dialogue);utterance.rate=0.95;speechSynthesis.speak(utterance)}return true}
 function selectScene(i){if(!data.scenes.length)return;$("previewSelect").value=String(Math.max(0,Math.min(data.scenes.length-1,i)));updatePreview()}
 $("previewSelect").onchange=()=>{stopPlayback();updatePreview()};$("characterMotion").onchange=()=>{const layer=$("characterOverlay");layer.className="character-overlay "+$("characterMotion").value};$("playScene").onclick=()=>{stopPlayback();if(playCurrent())toast("Scene motion playing.")};$("playEpisode").onclick=()=>{stopPlayback();episodeQueue=data.scenes.map((s,i)=>s.approved&&s.imageData?i:-1).filter(i=>i>=0);if(!episodeQueue.length){toast("Approve at least one scene picture first.");return}episodePosition=0;$("episodeProgress").max=episodeQueue.length;$("episodeProgressLabel").textContent=(data.title||"Your anime")+" · Episode 1";const advance=()=>{if(episodePosition>=episodeQueue.length){if("speechSynthesis"in window)speechSynthesis.cancel();if(episodeTimer){clearTimeout(episodeTimer);episodeTimer=null}$("stage").classList.remove("playing");$("episodeProgress").value=episodeQueue.length;$("episodeProgressCount").textContent=episodeQueue.length+" / "+episodeQueue.length;$("episodeProgressLabel").textContent="Episode finished";$("playbackStatus").textContent="Episode preview finished. Replay whenever you like.";$("sceneDialogue").hidden=true;episodeQueue=[];toast("Your episode is complete!");return}const sceneIndex=episodeQueue[episodePosition];selectScene(sceneIndex);if(!playCurrent()){episodePosition++;advance();return}$("episodeProgress").value=episodePosition+1;$("episodeProgressCount").textContent=(episodePosition+1)+" / "+episodeQueue.length;$("episodeProgressLabel").textContent="Episode 1 · Scene "+(episodePosition+1);episodePosition++;episodeTimer=setTimeout(advance,7000)};advance()};$("prevScene").onclick=()=>{stopPlayback();selectScene((+$("previewSelect").value||0)-1)};$("nextScene").onclick=()=>{stopPlayback();selectScene((+$("previewSelect").value||0)+1)};$("stopScene").onclick=()=>{stopPlayback();$("playbackStatus").textContent="Playback stopped."};$("speakScene").onclick=()=>{const s=data.scenes[+$("previewSelect").value];if(!s?.dialogue){toast("Add dialogue to this scene first.");return}if("speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(s.dialogue))}else toast("Speech playback is not supported in this browser.")};
 function renderProjects(){let p=[];try{p=JSON.parse(localStorage.getItem("story2anime-projects")||"[]")}catch{};$("projectList").innerHTML=p.length?p.map((x,i)=>'<div class="item"><strong>'+esc(x.title||"Untitled anime")+'</strong><p>'+new Date(x.saved).toLocaleString()+'</p><button data-open-project="'+i+'">Open</button> <button class="ghost" data-delete-project="'+i+'">Delete</button></div>').join(""):'<div class="empty">Saved projects on this device will appear here.</div>'}
@@ -191,63 +191,105 @@ supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 refreshAuth();
 load();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"><\/script>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
-(()=>{
-const DB_NAME="story2anime-pixel-library", STORE="animations";
-let db=null, raf=0, activeImage=null, activeFrames=[], frameIndex=0, frameStarted=0, activeAnimationId="";
-const $p=id=>document.getElementById(id);
-const canvas=$p("s2aSpriteCanvas"),ctx=canvas.getContext("2d");
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:"id"});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
-function putAsset(asset){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(asset);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-function getAsset(id){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function allAssets(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function labelFromPath(path){return path.split("/").pop().replace(/\.json$/i,"").replace(/-[a-z0-9]+$/i,"").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
-async function refreshLibrary(){
- const assets=await allAssets(), packs=new Map();
- assets.forEach(a=>{if(!packs.has(a.characterId))packs.set(a.characterId,{name:a.characterName,id:a.characterId,actions:[]});packs.get(a.characterId).actions.push(a)});
- const char=$p("s2aPixelCharacter"), action=$p("s2aPixelAction"), previous=char.value;
- char.innerHTML=packs.size?[...packs.values()].map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join(""):'<option value="">Import a pack first</option>';
- if(previous&&packs.has(previous))char.value=previous;
- function fillActions(){const p=packs.get(char.value);action.innerHTML=p?p.actions.map(a=>'<option value="'+a.id+'">'+a.actionName+'</option>').join(""):'<option value="">Choose a character first</option>'}
- fillActions();char.onchange=fillActions;
- $p("s2aPackStatus").textContent=assets.length?packs.size+" character packs · "+assets.length+" playable animations stored on this device.":"No pixel packs imported yet.";
-}
-async function loadAnimation(id){
- const asset=await getAsset(id);if(!asset)throw new Error("Animation asset not found. Import the character ZIP again.");
- if(activeImage)URL.revokeObjectURL(activeImage.src);
- activeImage=new Image();activeImage.src=URL.createObjectURL(asset.png);
- await new Promise((resolve,reject)=>{activeImage.onload=resolve;activeImage.onerror=reject});
- activeFrames=Object.entries(asset.frames).sort((a,b)=>a[0].localeCompare(b[0])).map(([name,v])=>({name,frame:v.frame,duration:Number(v.duration)||100}));
- if(!activeFrames.length)throw new Error("No frames found in this animation.");
- activeAnimationId=id;frameIndex=0;frameStarted=0;canvas.hidden=false;drawFrame();
-}
-function drawFrame(){if(!activeImage||!activeFrames.length)return;const f=activeFrames[frameIndex].frame;ctx.clearRect(0,0,canvas.width,canvas.height);const scale=Math.min(220/f.w,220/f.h);const w=f.w*scale,h=f.h*scale;ctx.imageSmoothingEnabled=false;ctx.drawImage(activeImage,f.x,f.y,f.w,f.h,(canvas.width-w)/2,(canvas.height-h)/2,w,h)}
-function tick(ts){if(!activeFrames.length)return;if(!frameStarted)frameStarted=ts;if(ts-frameStarted>=activeFrames[frameIndex].duration){frameStarted=ts;frameIndex=(frameIndex+1)%activeFrames.length;drawFrame()}raf=requestAnimationFrame(tick)}
-function stop(){cancelAnimationFrame(raf);raf=0;activeFrames=[];if(canvas){ctx.clearRect(0,0,canvas.width,canvas.height);canvas.hidden=true}if(activeImage){URL.revokeObjectURL(activeImage.src);activeImage=null}}
-async function previewSelected(){const id=$p("s2aPixelAction").value;if(!id){$p("s2aPackStatus").textContent="Choose a character animation first.";return}stop();await loadAnimation(id);raf=requestAnimationFrame(tick)}
-async function importZip(file){
- if(!window.JSZip)throw new Error("ZIP reader did not load. Check your internet connection and try again.");
- const zip=await JSZip.loadAsync(file), entries=Object.keys(zip.files).filter(n=>n.toLowerCase().endsWith(".json")&&!zip.files[n].dir&&!n.includes("/qa/")&&!n.includes("/godot/"));
- let imported=0;
- for(const jsonPath of entries){
-  const pngPath=jsonPath.replace(/\.json$/i,".png");if(!zip.files[pngPath])continue;
-  const atlas=JSON.parse(await zip.files[jsonPath].async("text"));if(!atlas.frames||!Object.keys(atlas.frames).length)continue;
-  const bits=jsonPath.split("/").pop().replace(/\.json$/i,"").split("-"),actionName=bits.pop(),characterName=bits.join(" ").replace(/\b\w/g,c=>c.toUpperCase()),characterId=bits.join("-");
-  const id=characterId+"-"+actionName;
-  const pngBlob=await zip.files[pngPath].async("blob");
-  await putAsset({id,characterId,characterName,actionName:actionName.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase()),frames:atlas.frames,png:pngBlob});
-  imported++;
+(()=> {
+ const DB="story2anime-sprite-library", STORE="animations";
+ let db=null, raf=0, image=null, frames=[], index=0, elapsed=0, loop=true, selectedAsset=null;
+ const $s=id=>document.getElementById(id), canvas=$s("s2aSpriteCanvas"),ctx=canvas.getContext("2d");
+ const request=window.requestAnimationFrame.bind(window), cancel=window.cancelAnimationFrame.bind(window);
+ function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE,{keyPath:"id"})};q.onsuccess=()=>{db=q.result;resolve()};q.onerror=()=>reject(q.error)})}
+ function transaction(mode,fn){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,mode),store=tx.objectStore(STORE);let result;try{result=fn(store)}catch(e){reject(e);return}tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error)})}
+ function allAssets(){return new Promise((resolve,reject)=>{const q=db.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+ function getAsset(id){return new Promise((resolve,reject)=>{const q=db.transaction(STORE).objectStore(STORE).get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+ async function putAsset(asset){return transaction("readwrite",s=>s.put(asset))}
+ function pretty(s){return s.replace(/[-_]/g," ").replace(/\b\w/g,x=>x.toUpperCase())}
+ function animationFrames(atlas){
+   const names=Object.values(atlas.animations||{})[0]||Object.keys(atlas.frames||{});
+   return names.map(name=>{const entry=atlas.frames[name];if(!entry)return null;return {name,frame:entry.frame||entry,duration:Number(entry.duration)||100}}).filter(x=>x&&x.frame&&Number.isFinite(x.frame.w)&&Number.isFinite(x.frame.h));
  }
- if(!imported)throw new Error("No matching PNG sprite sheets and JSON frame maps were found in that ZIP.");
- await refreshLibrary();$p("s2aPackStatus").textContent="Imported "+imported+" animations successfully. Select a character and action.";
-}
-$p("s2aPackZip").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;$p("s2aPackStatus").textContent="Importing sprite sheets…";try{await importZip(file)}catch(err){$p("s2aPackStatus").textContent="Import failed: "+(err.message||"Unknown error") }e.target.value=""});
-$p("s2aPreviewPixel").addEventListener("click",()=>previewSelected().catch(e=>$p("s2aPackStatus").textContent=e.message));
-$p("s2aUsePixel").addEventListener("click",async()=>{const id=$p("s2aPixelAction").value;if(!id)return;$p("s2aPackStatus").textContent="Loading selected character…";try{stop();await loadAnimation(id);if(typeof data!=="undefined"){data.pixelAnimationId=id;data.pixelCharacterName=$p("s2aPixelCharacter").selectedOptions[0]?.text||"";persist()}if(typeof toast==="function")toast("Pixel character added to episode preview.");raf=requestAnimationFrame(tick)}catch(e){$p("s2aPackStatus").textContent=e.message}});
-document.getElementById("playEpisode").addEventListener("click",()=>{if(typeof data!=="undefined"&&data.pixelAnimationId){setTimeout(()=>{getAsset(data.pixelAnimationId).then(a=>{if(!a)return;stop();loadAnimation(a.id).then(()=>raf=requestAnimationFrame(tick)).catch(()=>{})})},0)}});
-document.getElementById("playScene").addEventListener("click",()=>{if(typeof data!=="undefined"&&data.pixelAnimationId){setTimeout(()=>getAsset(data.pixelAnimationId).then(a=>{if(!a)return;stop();loadAnimation(a.id).then(()=>raf=requestAnimationFrame(tick)).catch(()=>{})}),0)}});
-document.getElementById("stopScene").addEventListener("click",stop);
-openDB().then(async()=>{await refreshLibrary();if(typeof data!=="undefined"&&data.pixelAnimationId){const a=await getAsset(data.pixelAnimationId);if(a){$p("s2aPixelCharacter").value=a.characterId;const packAssets=await allAssets();$p("s2aPixelAction").innerHTML=packAssets.filter(x=>x.characterId===a.characterId).map(x=>"<option value=\""+x.id+"\">"+x.actionName+"</option>").join("");$p("s2aPixelAction").value=a.id;await loadAnimation(a.id);raf=requestAnimationFrame(tick)}}}).catch(e=>$p("s2aPackStatus").textContent="Local character storage unavailable: "+e.message);
+ async function importZip(file){
+   if(!window.JSZip)throw new Error("ZIP support could not load. Reopen Story2Anime with an internet connection.");
+   const zip=await JSZip.loadAsync(file), paths=Object.keys(zip.files).filter(n=>/\.json$/i.test(n)&&!zip.files[n].dir&&!/(^|\/)(qa|godot)\//i.test(n));
+   let count=0;
+   for(const path of paths){
+     const pngPath=path.replace(/\.json$/i,".png"),pngFile=zip.files[pngPath];if(!pngFile)continue;
+     let atlas;try{atlas=JSON.parse(await zip.files[path].async("text"))}catch{continue}
+     const list=animationFrames(atlas);if(!list.length)continue;
+     const base=path.split("/").pop().replace(/\.json$/i,""),folder=path.split("/").filter(Boolean)[0]||base;
+     const characterId=folder.toLowerCase().replace(/[^a-z0-9-]/g,"-"),prefix=folder.toLowerCase()+"-";
+     const action=base.toLowerCase().startsWith(prefix)?base.slice(folder.length+1):base.split("-").slice(-1)[0];
+     const png=await pngFile.async("blob"),id=characterId+"::"+action.toLowerCase();
+     await putAsset({id,characterId,characterName:pretty(folder),actionName:pretty(action),frames:list,png,loop:atlas.meta?.loop!==false,fps:Number(atlas.meta?.fps)||12});
+     count++;
+   }
+   if(!count)throw new Error("No supported sprite PNG + JSON animation pairs were found in "+file.name+".");
+   return count;
+ }
+ async function refresh(){
+   const assets=await allAssets(),packs=new Map();
+   assets.forEach(a=>{if(!packs.has(a.characterId))packs.set(a.characterId,{name:a.characterName,id:a.characterId,actions:[]});packs.get(a.characterId).actions.push(a)});
+   const character=$s("s2aPixelCharacter"),action=$s("s2aPixelAction"),previous=character.value;
+   character.innerHTML=packs.size?[...packs.values()].map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join(""):'<option value="">Import a pack first</option>';
+   if(packs.has(previous))character.value=previous;
+   const fill=()=>{const p=packs.get(character.value);action.innerHTML=p?p.actions.sort((a,b)=>a.actionName.localeCompare(b.actionName)).map(a=>'<option value="'+a.id+'">'+a.actionName+'</option>').join(""):'<option value="">Choose a character first</option>'};
+   character.onchange=fill;fill();
+   const target=$s("s2aTargetScene"),old=target.value;
+   target.innerHTML=(data.scenes||[]).length?data.scenes.map((s,i)=>'<option value="'+i+'">'+(i+1)+". "+String(s.title||"Scene "+(i+1)).replace(/[&<>"]/g,"")+'</option>').join(""):'<option value="">Create a scene first</option>';
+   if(old!==""&&Number(old)<data.scenes.length)target.value=old;
+   $s("s2aPackStatus").textContent=assets.length?packs.size+" characters · "+assets.length+" animations available on this device.":"No character packs imported yet.";
+ }
+ function draw(){
+   if(!image||!frames.length)return;
+   const f=frames[index].frame;ctx.clearRect(0,0,canvas.width,canvas.height);
+   const scale=Math.min(228/f.w,228/f.h),w=f.w*scale,h=f.h*scale;
+   ctx.imageSmoothingEnabled=false;ctx.drawImage(image,f.x,f.y,f.w,f.h,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+ }
+ function stop(){
+   if(raf)cancel(raf);raf=0;frames=[];elapsed=0;index=0;
+   if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height);
+   canvas.hidden=true;
+   if(image){URL.revokeObjectURL(image.src);image=null}
+ }
+ function tick(ts){
+   if(!frames.length)return;
+   if(!elapsed)elapsed=ts;
+   if(ts-elapsed>=frames[index].duration){
+     elapsed=ts;
+     if(index<frames.length-1)index++;
+     else if(loop)index=0;
+     else {draw();raf=0;return}
+     draw();
+   }
+   raf=request(tick);
+ }
+ async function play(id){
+   stop();const asset=await getAsset(id);if(!asset)throw new Error("That animation is no longer stored. Import its ZIP pack again.");
+   selectedAsset=asset;image=new Image();image.src=URL.createObjectURL(asset.png);
+   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("Could not read the sprite sheet image."))});
+   frames=asset.frames;loop=asset.loop;index=0;elapsed=0;canvas.hidden=false;draw();raf=request(tick);
+ }
+ async function preview(){const id=$s("s2aPixelAction").value;if(!id)throw new Error("Choose a character and animation first.");await play(id);$s("s2aPackStatus").textContent="Previewing "+selectedAsset.characterName+" · "+selectedAsset.actionName+"."}
+ async function assign(){
+   const id=$s("s2aPixelAction").value,sceneIndex=Number($s("s2aTargetScene").value);
+   if(!id||!Number.isInteger(sceneIndex)||!data.scenes[sceneIndex])throw new Error("Choose an animation and a storyboard scene first.");
+   const asset=await getAsset(id);if(!asset)throw new Error("Import this character pack again.");
+   data.scenes[sceneIndex].pixelAnimationId=id;data.scenes[sceneIndex].pixelCharacterName=asset.characterName;data.scenes[sceneIndex].pixelActionName=asset.actionName;
+   persist();render();$s("s2aTargetScene").value=String(sceneIndex);
+   $s("s2aPackStatus").textContent=asset.characterName+" · "+asset.actionName+" assigned to "+(data.scenes[sceneIndex].title||"Scene "+(sceneIndex+1))+".";
+   if(typeof toast==="function")toast("Character animation assigned to scene.");
+ }
+ $s("s2aPackZip").addEventListener("change",async e=>{
+   const files=[...(e.target.files||[])];if(!files.length)return;
+   try{let total=0;for(const f of files){$s("s2aPackStatus").textContent="Importing "+f.name+"…";total+=await importZip(f)}await refresh();$s("s2aPackStatus").textContent="Imported "+total+" animations from "+files.length+" ZIP file(s).";if(typeof toast==="function")toast("Character packs imported.");}
+   catch(err){$s("s2aPackStatus").textContent="Import failed: "+(err.message||"Unknown error")}
+   e.target.value="";
+ });
+ $s("s2aPreviewPixel").addEventListener("click",()=>preview().catch(e=>$s("s2aPackStatus").textContent=e.message));
+ $s("s2aUsePixel").addEventListener("click",()=>assign().catch(e=>$s("s2aPackStatus").textContent=e.message));
+ window.S2ASprite={stop,playForScene:id=>{if(id)play(id).catch(e=>$s("s2aPackStatus").textContent=e.message);else stop()},refresh};
+ openDB().then(refresh).catch(e=>$s("s2aPackStatus").textContent="Character storage unavailable: "+e.message);
 })();
-</script></body></html>
+</script>
+</body></html>
