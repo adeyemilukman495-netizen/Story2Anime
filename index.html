@@ -305,7 +305,7 @@ $("signUpButton").onclick=async()=>{
   const button=$("signUpButton");button.disabled=true;button.textContent="Creating account…";
   $("authStatus").textContent="Creating your account. Please wait…";
   try{
-    const {data,error}=await supabaseClient.auth.signUp({email,password});
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:"https://adeyemilukman495-netizen.github.io/Story2Anime/"}});
     if(error)throw error;
     const session=await refreshAuth();
     if(session){
