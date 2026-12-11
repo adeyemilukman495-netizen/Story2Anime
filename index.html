@@ -245,9 +245,14 @@ load();
        })());
      }
    }
-   let completed=0;
-   for(const job of jobs){await job;completed++;$s("s2aPackStatus").textContent="Loading built-in character animations… "+completed+"/"+jobs.length}
-   $s("s2aPackStatus").textContent="Built-in character library ready. All four characters are available.";
+   const results=await Promise.allSettled(jobs);
+   const failures=results.filter(result=>result.status==="rejected").map(result=>result.reason?.message||"An animation could not be loaded.");
+   await refresh();
+   if(failures.length){
+     $s("s2aPackStatus").textContent="Character library partially ready. "+(results.length-failures.length)+" animations loaded; "+failures.length+" need attention: "+failures.slice(0,2).join(" ");
+   }else{
+     $s("s2aPackStatus").textContent="Built-in character library ready. All four characters and "+results.length+" animations are available.";
+   }
  }
  async function refresh(){
    const assets=await allAssets(),packs=new Map();
