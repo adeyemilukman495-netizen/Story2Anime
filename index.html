@@ -172,7 +172,7 @@ function s2aNavigate(id){
   </div>
   <p id="s2aAudioStatus" class="muted small" aria-live="polite">Ready. Device voices depend on the browser and installed language packs.</p>
 </div></section>
-<section class="view" id="account"><div class="hero"><div class="eyebrow">Your Story2Anime account</div><h2>Save your creative world.</h2><p>Create a free account or sign in to sync projects and generated artwork across sessions. You can still explore the studio and save projects on this device without an account.</p></div><div class="card" style="max-width:680px;margin:0 auto 18px"><h3>Sign in or create your free account</h3><p class="muted small">Use your email and a password of at least 8 characters. Your password is securely handled by Supabase Authentication.</p><div class="field"><label>EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div><div class="row"><button id="signUpButton">Create free account</button><button class="secondary" id="signInButton">Sign in</button><button class="ghost" id="signOutButton" hidden>Sign out</button></div><p id="authStatus" class="muted small" aria-live="polite">Not signed in. Device saves are available; sign in for cloud sync.</p></div></section><section class="view" id="projects"><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save on this device</button><button id="saveCloudProject">Save to cloud</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
+<section class="view" id="account"><div class="hero"><div class="eyebrow">Your Story2Anime account</div><h2>Save your creative world.</h2><p>Create a free account or sign in to sync projects and generated artwork across sessions. You can still explore the studio and save projects on this device without an account.</p></div><div class="card" style="max-width:680px;margin:0 auto 18px"><h3>Sign in or create your free account</h3><p class="muted small">Use your email and a password of at least 8 characters. Your password is securely handled by Supabase Authentication.</p><div class="field"><label>EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div><div class="row"><button id="signUpButton">Create free account</button><button class="secondary" id="signInButton">Sign in</button><button class="ghost" id="resendConfirmationButton">Resend verification email</button><button class="ghost" id="signOutButton" hidden>Sign out</button></div><p id="authStatus" class="muted small" aria-live="polite">Not signed in. Device saves are available; sign in for cloud sync.</p></div></section><section class="view" id="projects"><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save on this device</button><button id="saveCloudProject">Save to cloud</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
 <div class="footer">Story2Anime · Prototype 0.1 · Your projects stay in this browser unless you export them.</div>
 </main></div><div class="drawer-backdrop" id="drawerBackdrop" aria-label="Close navigation" onclick="document.getElementById('sideDrawer').classList.remove('open');this.classList.remove('show');document.getElementById('menuToggle').setAttribute('aria-expanded','false')"></div><div class="toast" id="toast"></div>
 <script>
@@ -207,7 +207,7 @@ function s2aNavigate(id){
 <script>
 const SUPABASE_URL="https://ljgyfiskadhvntttznzo.supabase.co";
 const SUPABASE_KEY="sb_publishable_kWxIEL0IEJKNzmyxMudn_g_NuYH2V2p";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentSession=null;
 const $=id=>document.getElementById(id);
 const drawer=$("sideDrawer"),backdrop=$("drawerBackdrop"),menu=$("menuToggle");
@@ -223,7 +223,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 let data={title:"",story:"",style:"Japanese anime-inspired",genre:"Action fantasy",mood:"Epic and intense",episodes:[],characters:[],scenes:[]};
 const labels={story:["Anime Director","Your production workspace"],episodes:["Your episodes","Build the journey, one episode at a time."],characters:["Build your cast","Give every character a look, role and personality."],board:["Storyboard","Plan what the viewer sees in each scene."],preview:["Scene preview","Bring your storyboard to life with a simple animatic."],projects:["My projects","Save, reopen and export your creative work."]};
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2300)}
-function persist(){localStorage.setItem("story2anime-current",JSON.stringify(data))}
+function persist(){try{localStorage.setItem("story2anime-current",JSON.stringify(data));return true}catch(error){console.error("Local save failed",error);toast("This device could not save the latest changes. Export your project or free storage space.");return false}}
 async function uploadArtwork(dataUrl,folder){
   if(!currentSession?.user?.id)throw new Error("Sign in to save artwork to cloud storage.");
   const response=await fetch(dataUrl);const blob=await response.blob();
@@ -289,14 +289,16 @@ $("exportProject").onclick=()=>{const a=document.createElement("a"),blob=new Blo
 $("importButton").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{data=JSON.parse(await e.target.files[0].text());persist();load();toast("Project imported.")}catch{toast("That file is not a valid Story2Anime project.")}};
 
 async function refreshAuth(){
-  const {data:{session}}=await supabaseClient.auth.getSession();
+  const {data:{session},error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
   currentSession=session;
   const signedIn=!!session;
   $("authBadge").textContent=signedIn?"☁ Account connected · Account":"✦ Free studio · Account";
   $("signOutButton").hidden=!signedIn;
   $("signInButton").hidden=signedIn;
   $("signUpButton").hidden=signedIn;
-  if(signedIn && document.querySelector("#projects.active")) loadCloudProjects();
+  $("resendConfirmationButton").hidden=signedIn;
+  if(signedIn && document.querySelector("#projects.active")) await loadCloudProjects();
   return session;
 }
 $("signUpButton").onclick=async()=>{
@@ -305,18 +307,17 @@ $("signUpButton").onclick=async()=>{
   const button=$("signUpButton");button.disabled=true;button.textContent="Creating account…";
   $("authStatus").textContent="Creating your account. Please wait…";
   try{
-    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:"https://adeyemilukman495-netizen.github.io/Story2Anime/"}});
+    const {data:signupData,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:"https://adeyemilukman495-netizen.github.io/Story2Anime/"}});
     if(error)throw error;
-    const session=await refreshAuth();
-    if(session){
-      $("authStatus").textContent="Your account has been created and you are signed in. Welcome to Story2Anime!";
+    if(signupData.session){
+      currentSession=signupData.session;await refreshAuth();
+      $("authStatus").textContent="Your account has been created and you are signed in.";
       s2aNavigate("story");
     }else{
-      $("authStatus").textContent="Your sign-up request was accepted. Check your email for a confirmation link, then return here to sign in.";
+      $("authStatus").textContent="Your registration was accepted. Check your inbox and spam folder for the verification email. If it does not arrive, use Resend verification email after a short wait.";
     }
-  }catch(error){
-    $("authStatus").textContent=error?.message||"We couldn't create your account. Please check your connection and try again.";
-  }finally{button.disabled=false;button.textContent="Create free account"}
+  }catch(error){$("authStatus").textContent=error?.message||"We couldn't create your account. Check your connection and try again."}
+  finally{button.disabled=false;button.textContent="Create free account"}
 };
 $("signInButton").onclick=async()=>{
   const email=$("authEmail").value.trim(),password=$("authPassword").value;
@@ -324,49 +325,104 @@ $("signInButton").onclick=async()=>{
   const button=$("signInButton");button.disabled=true;button.textContent="Signing in…";
   $("authStatus").textContent="Signing in. Please wait…";
   try{
-    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+    const {data:loginData,error}=await supabaseClient.auth.signInWithPassword({email,password});
     if(error)throw error;
-    await refreshAuth();
+    currentSession=loginData.session;await refreshAuth();
     $("authStatus").textContent="You are signed in. Your cloud projects are ready.";
     s2aNavigate("story");
-  }catch(error){
-    $("authStatus").textContent=error?.message||"We couldn't sign you in. Please check your details and try again.";
-  }finally{button.disabled=false;button.textContent="Sign in"}
+  }catch(error){$("authStatus").textContent=error?.message||"We couldn't sign you in. Check your details and try again."}
+  finally{button.disabled=false;button.textContent="Sign in"}
 };
-$("signOutButton").onclick=async()=>{await supabaseClient.auth.signOut();await refreshAuth()};
-document.addEventListener("s2a-open-account",refreshAuth);
+$("resendConfirmationButton").onclick=async()=>{
+  const email=$("authEmail").value.trim();
+  if(!email){$("authStatus").textContent="Enter the email address you registered with first.";return}
+  const button=$("resendConfirmationButton");button.disabled=true;button.textContent="Sending…";
+  try{
+    const {error}=await supabaseClient.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://adeyemilukman495-netizen.github.io/Story2Anime/"}});
+    if(error)throw error;
+    $("authStatus").textContent="Supabase accepted the verification-email request if this account is awaiting confirmation. Check your inbox and spam folder.";
+  }catch(error){$("authStatus").textContent="Could not resend verification: "+(error.message||"Wait a little and try again.")}
+  finally{button.disabled=false;button.textContent="Resend verification email"}
+};
+$("signOutButton").onclick=async()=>{
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){$("authStatus").textContent="Sign-out failed: "+error.message;return}
+  currentSession=null;await refreshAuth();$("authStatus").textContent="You are signed out. Your device projects remain available.";
+};
+document.addEventListener("s2a-open-account",()=>refreshAuth().catch(error=>{$("authStatus").textContent="Account status could not be checked: "+error.message}));
 $("saveCloudProject").onclick=async()=>{
+  const button=$("saveCloudProject");
   if(!currentSession){$("authStatus").textContent="Sign in first to save to the cloud.";document.querySelector('[data-view="account"]').click();return}
-  data.title=$("title").value.trim()||"Untitled anime";
-  const row={owner_id:currentSession.user.id,title:data.title,project_data:data,updated_at:new Date().toISOString()};
-  const result=data.cloudProjectId
-    ? await supabaseClient.from("story_projects").update(row).eq("id",data.cloudProjectId).select("id").single()
-    : await supabaseClient.from("story_projects").insert(row).select("id").single();
-  if(result.error){$("authStatus").textContent="Cloud save failed: "+result.error.message;return}
-  data.cloudProjectId=result.data.id;persist();$("authStatus").textContent="Saved to your Story2Anime cloud.";loadCloudProjects();
+  button.disabled=true;button.textContent="Saving…";
+  try{
+    const {data:authData,error:authError}=await supabaseClient.auth.getSession();
+    if(authError)throw authError;
+    if(!authData.session){currentSession=null;throw new Error("Your session has expired. Sign in again before saving.")}
+    currentSession=authData.session;
+    data.title=$("title").value.trim()||"Untitled anime";
+    const snapshot=JSON.parse(JSON.stringify(data));delete snapshot.cloudProjectId;
+    const row={owner_id:currentSession.user.id,title:data.title,project_data:snapshot,updated_at:new Date().toISOString()};
+    let result;
+    if(data.cloudProjectId){
+      result=await supabaseClient.from("story_projects").update(row).eq("id",data.cloudProjectId).eq("owner_id",currentSession.user.id).select("id").maybeSingle();
+      if(!result.error&&!result.data)throw new Error("This project was not found under your account. Refresh the list and reopen it.");
+    }else result=await supabaseClient.from("story_projects").insert(row).select("id").single();
+    if(result.error)throw result.error;
+    data.cloudProjectId=result.data.id;persist();
+    $("authStatus").textContent="Cloud save complete. Your project is stored in your account.";
+    await loadCloudProjects();
+  }catch(error){$("authStatus").textContent="Cloud save failed: "+(error.message||"Check your connection and sign-in status.")}
+  finally{button.disabled=false;button.textContent="Save to cloud"}
 };
 async function loadCloudProjects(){
-  if(!currentSession)return;
-  const {data:rows,error}=await supabaseClient.from("story_projects").select("id,title,project_data,updated_at").order("updated_at",{ascending:false});
   const host=$("projectList");
-  if(error){host.innerHTML='<div class="empty">Cloud projects could not load: '+esc(error.message)+'</div>';return}
-  const local=JSON.parse(localStorage.getItem("story2anime-projects")||"[]");
-  host.innerHTML=(rows||[]).map((x,i)=>'<div class="item"><strong>'+esc(x.title)+'</strong><p>Cloud save · '+new Date(x.updated_at).toLocaleString()+'</p><button data-cloud-open="'+esc(x.id)+'">Open cloud project</button> <button class="ghost" data-cloud-delete="'+esc(x.id)+'">Delete cloud copy</button></div>').join("")+(local.length?'<p class="muted small">Device-only copies are also stored below in this browser.</p>':"")||'<div class="empty">No cloud projects yet. Create one and tap Save to cloud.</div>';
+  if(!currentSession){host.innerHTML='<div class="empty">Sign in to see your cloud projects.</div>';return}
+  host.innerHTML='<div class="empty">Loading your cloud projects…</div>';
+  try{
+    const {data:rows,error}=await supabaseClient.from("story_projects").select("id,title,project_data,updated_at").eq("owner_id",currentSession.user.id).order("updated_at",{ascending:false});
+    if(error)throw error;
+    let local=[];try{local=JSON.parse(localStorage.getItem("story2anime-projects")||"[]")}catch{}
+    host.innerHTML=(rows||[]).map(x=>'<div class="item"><strong>'+esc(x.title||"Untitled anime")+'</strong><p>Cloud save · '+new Date(x.updated_at).toLocaleString()+'</p><button data-cloud-open="'+esc(x.id)+'">Open cloud project</button> <button class="ghost" data-cloud-delete="'+esc(x.id)+'">Delete cloud copy</button></div>').join("")+(local.length?'<p class="muted small">Device-only copies are also stored below in this browser.</p>':"")||'<div class="empty">No cloud projects yet. Create one and tap Save to cloud.</div>';
+  }catch(error){
+    host.innerHTML='<div class="empty">Cloud projects could not load: '+esc(error.message||"Check your connection.")+' <button class="secondary" id="retryCloudProjects">Try again</button></div>';
+    const retry=$("retryCloudProjects");if(retry)retry.onclick=loadCloudProjects;
+  }
 }
 document.addEventListener("click",async e=>{
-  const t=e.target;
+  const t=e.target.closest("button");if(!t)return;
   if(t.dataset.cloudOpen){
-    const {data:row,error}=await supabaseClient.from("story_projects").select("project_data").eq("id",t.dataset.cloudOpen).single();
-    if(error){toast("Could not open cloud project.");return}
-    data=row.project_data;data.cloudProjectId=t.dataset.cloudOpen;persist();load();toast("Cloud project opened.");
+    t.disabled=true;t.textContent="Opening…";
+    try{
+      if(!currentSession)throw new Error("Sign in again to open this project.");
+      const {data:row,error}=await supabaseClient.from("story_projects").select("id,title,project_data").eq("id",t.dataset.cloudOpen).eq("owner_id",currentSession.user.id).single();
+      if(error)throw error;
+      if(!row?.project_data||typeof row.project_data!=="object")throw new Error("The saved project data is missing or invalid.");
+      data=row.project_data;data.cloudProjectId=row.id;load();persist();s2aNavigate("story");
+      $("authStatus").textContent="Cloud project reopened successfully.";toast("Cloud project reopened.");
+    }catch(error){toast("Could not open cloud project: "+(error.message||"Please try again."));t.disabled=false;t.textContent="Open cloud project"}
   }
   if(t.dataset.cloudDelete){
-    const {error}=await supabaseClient.from("story_projects").delete().eq("id",t.dataset.cloudDelete);
-    if(error){toast("Could not delete cloud project.");return}
-    if(data.cloudProjectId===t.dataset.cloudDelete){delete data.cloudProjectId;persist()}
-    loadCloudProjects();
+    try{
+      if(!currentSession)throw new Error("Sign in again to delete this project.");
+      const {error}=await supabaseClient.from("story_projects").delete().eq("id",t.dataset.cloudDelete).eq("owner_id",currentSession.user.id);
+      if(error)throw error;
+      if(data.cloudProjectId===t.dataset.cloudDelete){delete data.cloudProjectId;persist()}
+      await loadCloudProjects();toast("Cloud project deleted.");
+    }catch(error){toast("Could not delete cloud project: "+(error.message||"Please try again."))}
   }
 });
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  setTimeout(async()=>{
+    try{
+      currentSession=session||null;await refreshAuth();
+      if(event==="SIGNED_IN"&&session){
+        $("authStatus").textContent="Your account is connected. Cloud projects are ready.";
+        if(document.querySelector("#projects.active"))await loadCloudProjects();
+      }
+    }catch(error){$("authStatus").textContent="Account session could not be refreshed: "+(error.message||"Please reload the page.")}
+  },0);
+});
+refreshAuth().catch(error=>{$("authStatus").textContent="Could not restore your account session: "+(error.message||"Please reload the page.")});
 $("generateAI").onclick=async()=>{
   const story=$("storyText").value.trim();
   if(story.length<30){$("aiStatus").textContent="Add your story first (at least 30 characters).";return}
