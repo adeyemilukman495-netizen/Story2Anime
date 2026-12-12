@@ -6,6 +6,8 @@ async function openStage(page, stage) {
 }
 
 test.beforeEach(async ({ page }) => {
+  page.on("pageerror", error => console.log("BROWSER_PAGEERROR:", error.stack || error.message));
+  page.on("console", message => { if (message.type() === "error") console.log("BROWSER_CONSOLE_ERROR:", message.text()); });
   await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', route => route.abort());
   await page.goto('/');
   await page.evaluate(() => {
@@ -13,6 +15,14 @@ test.beforeEach(async ({ page }) => {
     sessionStorage.clear();
   });
   await page.reload();
+});
+
+test('diagnostic: app initialises core controls', async ({ page }) => {
+  const state = await page.evaluate(() => ({ makeEpisodes: typeof document.getElementById('makeEpisodes')?.onclick, addCharacter: typeof document.getElementById('addCharacter')?.onclick, saveProject: typeof document.getElementById('saveProject')?.onclick, current: localStorage.getItem('story2anime-current') }));
+  console.log('APP_DIAGNOSTIC:', JSON.stringify(state));
+  expect(state.makeEpisodes).toBe('function');
+  expect(state.addCharacter).toBe('function');
+  expect(state.saveProject).toBe('function');
 });
 
 test('all production workspaces open from the navigation', async ({ page }) => {
