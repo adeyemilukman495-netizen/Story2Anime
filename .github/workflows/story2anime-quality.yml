@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - name: Install test dependencies
         run: npm install
+      - name: Check inline JavaScript syntax
+        run: node scripts/check-inline-scripts.cjs
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run production browser tests
