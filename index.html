@@ -349,11 +349,7 @@ function schedulePerformance(scene){
  schedule("dialogue",()=>{if(scene.dialogue||scene.dialogueLines?.length)speakSceneDialogue(scene)});
 }
 
- if(!scene||!window.S2AAudio)return;
- const lines=Array.isArray(scene.dialogueLines)?scene.dialogueLines.filter(x=>String(x.text||"").trim()):[];
- if(lines.length){window.S2AAudio.speakSequence(lines.map(line=>{const c=data.characters.find(ch=>ch.name===line.speaker);return {text:line.text,voiceName:c?.voiceName,rate:c?.voiceRate,pitch:c?.voicePitch}}));}
- else if(scene.dialogue) {const c=data.characters.find(ch=>ch.name===scene.characterName);window.S2AAudio.speak(scene.dialogue,c?{voiceName:c.voiceName,rate:c.voiceRate,pitch:c.voicePitch}:null);}
-}
+
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.timelineScene!==undefined){const i=Number(t.dataset.timelineScene),scene=data.scenes[i];if(!scene)return;scene.performanceTimeline=scene.performanceTimeline||{};scene.performanceTimeline[t.dataset.track]=scene.performanceTimeline[t.dataset.track]||{};scene.performanceTimeline[t.dataset.track][t.dataset.timeProp]=Math.max(0,Number(t.value)||0);persist();const total=Math.max(1,Number(scene.duration)||7),item=scene.performanceTimeline[t.dataset.track],start=Math.max(0,Math.min(total,Number(item.start)||0)),duration=Math.max(.1,Math.min(total-start,Number(item.duration)||.1)),track=t.closest(".performance-timeline")?.querySelectorAll(".timeline-bar")[["action","expression","dialogue","camera"].indexOf(t.dataset.track)];if(track){track.style.left=(start/total*100)+"%";track.style.width=(duration/total*100)+"%"}return}if(t.dataset.scene!==undefined){data.scenes[+t.dataset.scene][t.dataset.key]=t.value;persist();updatePreview()}});
 document.addEventListener("click",async e=>{
   const button=e.target.closest("[data-gen-image]");
