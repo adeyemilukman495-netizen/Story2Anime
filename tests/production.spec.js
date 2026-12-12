@@ -112,7 +112,7 @@ test('offline project survives reload and can recover from a damaged primary cop
     return new Promise(resolve => {
       const tx = db.transaction('snapshots', 'readonly');
       const request = tx.objectStore('snapshots').get('latest');
-      request.onsuccess = () => { const saved = request.result?.data; db.close(); resolve(saved?.title || ''); };
+      request.onsuccess = () => { const saved = request.result?.data; db.close(); resolve(saved?.story || ''); };
       request.onerror = () => { db.close(); resolve(''); };
     });
   })).toBe(story);
