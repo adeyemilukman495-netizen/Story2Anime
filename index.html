@@ -245,7 +245,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 function splitStory(s){const parts=s.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);if(parts.length<2)return [s.trim()];const size=Math.max(1,Math.ceil(parts.length/4)),out=[];for(let i=0;i<parts.length;i+=size)out.push(parts.slice(i,i+size).join(" "));return out}
 $("makeEpisodes").onclick=()=>{data.title=$("title").value.trim()||"Untitled anime";data.story=$("storyText").value.trim();data.style=$("style").value;data.genre=$("genre").value;data.mood=$("mood").value;if(data.story.length<30){toast("Add a little more story first.");return}const chunks=splitStory(data.story);data.episodes=chunks.map((t,i)=>({id:Date.now()+i,title:"Episode "+(i+1),summary:t}));persist();render();document.querySelector('[data-view="episodes"]').click();toast("Episode outline created!")};
 function makeEpisodeScenes(episode,episodeIndex){
- const sentences=String(episode.summary||"").split(/(?<=[.!?])\\s+/).map(x=>x.trim()).filter(Boolean);
+ const sentences=String(episode.summary||"").split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
  const chosen=sentences.length?sentences.slice(0,5):[String(episode.summary||"A new chapter begins.")];
  return chosen.map((part,i)=>({id:Date.now()+episodeIndex*100+i,title:"Episode "+(episodeIndex+1)+" · Scene "+(i+1),description:part,camera:i===0?"Wide shot":i%3===0?"Close-up":"Tracking shot",dialogue:"",emoji:["🌌","⚔️","✨","🔥","🌧️","🏯","🌲","🌆"][i%8],imageData:"",approved:false,episodeId:episode.id,episodeNumber:episodeIndex+1}));
 }
