@@ -1,0 +1,94 @@
+const { test, expect } = require('@playwright/test');
+
+async function openStage(page, stage) {
+  await page.locator(`.nav button[data-view="${stage}"]`).click();
+  await expect(page.locator(`#${stage}`)).toHaveClass(/active/);
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+  await page.reload();
+});
+
+test('all production workspaces open from the navigation', async ({ page }) => {
+  for (const stage of ['story', 'episodes', 'characters', 'board', 'preview', 'projects', 'account']) {
+    await openStage(page, stage);
+  }
+});
+
+test('story and episode planning persist after reload', async ({ page }) => {
+  const story = 'A young mage discovers a hidden city. A rival clan attacks the city. The mage learns an ancient power. The friends defend their home.';
+  await page.locator('#title').fill('The Hidden City');
+  await page.locator('#storyText').fill(story);
+  await page.locator('#makeEpisodes').click();
+  await expect(page.locator('#episodes')).toHaveClass(/active/);
+  const episodeCount = await page.evaluate(() => JSON.parse(localStorage.getItem('story2anime-current')).episodes.length);
+  expect(episodeCount).toBeGreaterThan(0);
+  await page.reload();
+  await expect(page.locator('#title')).toHaveValue('The Hidden City');
+  await expect(page.locator('#storyText')).toHaveValue(story);
+});
+
+test('character design can be created and retained', async ({ page }) => {
+  await openStage(page, 'characters');
+  await page.locator('#charName').fill('Aren');
+  await page.locator('#charLook').fill('Silver hair, blue eyes, small scar above the eyebrow');
+  await page.locator('#charOutfit').fill('Dark travelling coat with silver trim');
+  await page.locator('#charPersonality').fill('Quiet, brave and observant');
+  await page.locator('#addCharacter').click();
+  await expect(page.locator('#characterList')).toContainText('Aren');
+  await page.reload();
+  await openStage(page, 'characters');
+  await expect(page.locator('#characterList')).toContainText('Aren');
+});
+
+test('storyboard scenes expose camera, movement and continuity controls', async ({ page }) => {
+  await page.locator('#storyText').fill('A young mage discovers a hidden city. A rival clan attacks the city. The mage learns an ancient power.');
+  await page.locator('#buildProduction').click();
+  await openStage(page, 'board');
+  await page.locator('#buildEpisodeScenes').click();
+  const sceneCount = await page.evaluate(() => JSON.parse(localStorage.getItem('story2anime-current')).scenes.length);
+  expect(sceneCount).toBeGreaterThan(0);
+  await expect(page.locator('[data-scene="0"][data-key="continuity"]')).toBeVisible();
+  await expect(page.locator('[data-scene="0"][data-key="transitionIn"]')).toBeVisible();
+});
+
+test('dialogue editor and device speech controls are available', async ({ page }) => {
+  await page.locator('#storyText').fill('A young mage discovers a hidden city. A rival clan attacks the city. The mage learns an ancient power.');
+  await page.locator('#buildProduction').click();
+  await openStage(page, 'board');
+  await page.locator('#buildEpisodeScenes').click();
+  await expect(page.locator('[data-dialogue-text="0"]')).toBeVisible();
+  await page.locator('[data-dialogue-text="0"]').fill('I will protect this city.');
+  await expect.poll(async () => page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('story2anime-current'));
+    return data.scenes[0].dialogueLines?.[0]?.text || data.scenes[0].dialogue || '';
+  })).toContain('I will protect this city.');
+  await openStage(page, 'preview');
+  await expect(page.locator('#speakScene')).toBeVisible();
+  await expect(page.locator('#s2aTestVoice')).toBeVisible();
+});
+
+test('device project save and JSON export work', async ({ page }) => {
+  await page.locator('#title').fill('Export Check');
+  await page.locator('#saveProject').click();
+  await expect(page.locator('#toast')).toContainText('Project saved');
+  const savedCount = await page.evaluate(() => JSON.parse(localStorage.getItem('story2anime-projects') || '[]').length);
+  expect(savedCount).toBe(1);
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#exportProject').click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/Export-Check.*\.json$/);
+});
+
+test.fixme('timed subtitles are rendered in the episode preview', async () => {
+  // Known gap from the source audit: dialogue is spoken, but no timed caption track is rendered.
+});
+
+test.fixme('the final episode can be captured and exported as a video file', async () => {
+  // Known gap from the source audit: there is no MediaRecorder/canvas capture or video export path yet.
+});
