@@ -75,6 +75,7 @@ test('dialogue editor and device speech controls are available', async ({ page }
 
 test('device project save and JSON export work', async ({ page }) => {
   await page.locator('#title').fill('Export Check');
+  await openStage(page, 'projects');
   await page.locator('#saveProject').click();
   await expect(page.locator('#toast')).toContainText('Project saved');
   const savedCount = await page.evaluate(() => JSON.parse(localStorage.getItem('story2anime-projects') || '[]').length);
