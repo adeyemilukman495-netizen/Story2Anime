@@ -165,10 +165,3 @@ test('approved storyboard scenes export as a playable WebM video', async ({ page
   expect(download.suggestedFilename()).toMatch(/Export-Test-Episode.*\.webm$/);
 });
 
-test.fixme('timed subtitles are rendered in the episode preview', async () => {
-  // Known gap from the source audit: dialogue is spoken, but no timed caption track is rendered.
-});
-
-test.fixme('the final episode can be captured and exported as a video file', async () => {
-  // Known gap from the source audit: there is no MediaRecorder/canvas capture or video export path yet.
-});
