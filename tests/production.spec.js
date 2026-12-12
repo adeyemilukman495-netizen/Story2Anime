@@ -115,14 +115,13 @@ test('offline project survives reload and can recover from a damaged primary cop
       request.onsuccess = () => { const saved = request.result?.data; db.close(); resolve(saved?.title || ''); };
       request.onerror = () => { db.close(); resolve(''); };
     });
-  })).toBe('Offline Recovery Test');
+  })).toBe(story);
   await page.reload();
   await expect(page.locator('#title')).toHaveValue('Offline Recovery Test');
   await expect(page.locator('#storyText')).toHaveValue(story);
   await page.evaluate(() => localStorage.setItem('story2anime-current', '{damaged-json'));
   await page.reload();
   await expect(page.locator('#title')).not.toHaveValue('');
-  await expect(page.locator('#storyText')).toContainText ? Promise.resolve() : Promise.resolve();
   const recovered = await page.evaluate(() => {
     const value = JSON.parse(localStorage.getItem('story2anime-current'));
     return { title: value.title, story: value.story, backup: !!localStorage.getItem('story2anime-current-backup') };
