@@ -217,7 +217,39 @@ function s2aNavigate(id){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupNavigation);else setupNavigation();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script>
+/* Keep the free, device-only studio usable when the optional cloud SDK/CDN is unavailable. */
+if (!window.supabase) {
+  const unavailable = () => new Error("Cloud features are unavailable while the Supabase client cannot load. Your device-only projects still work.");
+  window.__S2A_CLOUD_UNAVAILABLE__ = true;
+  window.supabase = {
+    createClient: () => ({
+      auth: {
+        getSession: async () => ({ data: { session: null }, error: null }),
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+        signUp: async () => ({ data: null, error: unavailable() }),
+        signInWithPassword: async () => ({ data: null, error: unavailable() }),
+        signOut: async () => ({ error: unavailable() })
+      },
+      functions: { invoke: async () => ({ data: null, error: unavailable() }) },
+      storage: { from: () => ({
+        upload: async () => ({ error: unavailable() }),
+        getPublicUrl: () => ({ data: { publicUrl: "" } })
+      }) },
+      from: () => {
+        const query = {
+          select() { return this; }, eq() { return this; }, order() { return this; },
+          update() { return this; }, insert() { return this; }, delete() { return this; },
+          single: async () => ({ data: null, error: unavailable() }),
+          maybeSingle: async () => ({ data: null, error: unavailable() }),
+          then(resolve, reject) { return Promise.resolve({ data: [], error: unavailable() }).then(resolve, reject); }
+        };
+        return query;
+      }
+    })
+  };
+}
+</script>
 <script>
 const SUPABASE_URL="https://ljgyfiskadhvntttznzo.supabase.co";
 const SUPABASE_KEY="sb_publishable_kWxIEL0IEJKNzmyxMudn_g_NuYH2V2p";
