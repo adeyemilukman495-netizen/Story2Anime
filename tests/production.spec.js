@@ -6,6 +6,7 @@ async function openStage(page, stage) {
 }
 
 test.beforeEach(async ({ page }) => {
+  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', route => route.abort());
   await page.goto('/');
   await page.evaluate(() => {
     localStorage.clear();
