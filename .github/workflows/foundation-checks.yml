@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: 20
       - name: Test project storage
-        run: node --test tests/storage.test.cjs
+        run: node --test tests/*.test.cjs
       - name: Check inline JavaScript syntax and core views
         run: |
           node <<'NODE'
@@ -27,5 +27,6 @@ jobs:
             if (!html.includes('id="' + id + '"') && !html.includes("id='" + id + "'")) throw new Error('Missing core workspace: ' + id);
           }
           if (!html.includes('S2AProjectStorage')) throw new Error('Project storage module is not connected');
+          if (!html.includes('S2AContinuity')) throw new Error('Character continuity module is not connected');
           console.log('Parsed ' + scripts.length + ' inline scripts; core workspaces present.');
           NODE
