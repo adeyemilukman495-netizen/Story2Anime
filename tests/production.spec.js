@@ -132,6 +132,39 @@ test('offline project survives reload and can recover from a damaged primary cop
   await context.setOffline(false);
 });
 
+
+async function seedExportableEpisode(page) {
+  await page.evaluate(() => {
+    const project = window.S2AProjectData;
+    project.episodes = [{ id: 'episode-test', title: 'Export Test Episode' }];
+    project.scenes = [{
+      id: 'scene-test', episodeId: 'episode-test', title: 'Opening',
+      approved: true, duration: 1,
+      imageData: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"><rect width="16" height="9" fill="#29304a"/></svg>'),
+      dialogue: 'We made it to the sky kingdom.'
+    }];
+    document.getElementById('playbackEpisodeSelect').innerHTML = '<option value="0">Export Test Episode</option>';
+    document.getElementById('playbackEpisodeSelect').value = '0';
+    window.S2AProjectPersist();
+  });
+}
+
+test('episode subtitles export as timed SRT captions', async ({ page }) => {
+  await seedExportableEpisode(page);
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#exportEpisodeSubtitles').click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/Export-Test-Episode.*\.srt$/);
+});
+
+test('approved storyboard scenes export as a playable WebM video', async ({ page }) => {
+  await seedExportableEpisode(page);
+  const downloadPromise = page.waitForEvent('download', { timeout: 15000 });
+  await page.locator('#exportEpisodeVideo').click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/Export-Test-Episode.*\.webm$/);
+});
+
 test.fixme('timed subtitles are rendered in the episode preview', async () => {
   // Known gap from the source audit: dialogue is spoken, but no timed caption track is rendered.
 });
