@@ -20,11 +20,11 @@ jobs:
           const fs = require('node:fs');
           const vm = require('node:vm');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const scripts = html.split('<script').slice(1).map(part => part.slice(part.indexOf('>') + 1, part.indexOf('</script>'))).filter(Boolean);
           if (!scripts.length) throw new Error('No inline application scripts found');
-          scripts.forEach((match, index) => new vm.Script(match[1], { filename: 'inline-script-' + index + '.js' }));
+          scripts.forEach((source, index) => new vm.Script(source, { filename: 'inline-script-' + index + '.js' }));
           for (const id of ['story','episodes','characters','board','preview','projects','account']) {
-            if (!new RegExp('id=["\\x27]' + id + '["\\x27]').test(html)) throw new Error('Missing core workspace: ' + id);
+            if (!html.includes('id="' + id + '"') && !html.includes("id='" + id + "'")) throw new Error('Missing core workspace: ' + id);
           }
           if (!html.includes('S2AProjectStorage')) throw new Error('Project storage module is not connected');
           console.log('Parsed ' + scripts.length + ' inline scripts; core workspaces present.');
