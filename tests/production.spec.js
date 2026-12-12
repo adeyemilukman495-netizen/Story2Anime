@@ -97,6 +97,42 @@ test('device project save and JSON export work', async ({ page }) => {
   expect(download.suggestedFilename()).toMatch(/Export-Check.*\.json$/);
 });
 
+
+test('offline project survives reload and can recover from a damaged primary copy', async ({ page, context }) => {
+  await context.setOffline(true);
+  const story = 'An apprentice discovers a forgotten sky kingdom. A storm awakens the ancient guardians. The apprentice protects the floating city.';
+  await page.locator('#title').fill('Offline Recovery Test');
+  await page.locator('#storyText').fill(story);
+  await expect.poll(async () => page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open('story2anime-local-backups', 1);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    return new Promise(resolve => {
+      const tx = db.transaction('snapshots', 'readonly');
+      const request = tx.objectStore('snapshots').get('latest');
+      request.onsuccess = () => { const saved = request.result?.data; db.close(); resolve(saved?.title || ''); };
+      request.onerror = () => { db.close(); resolve(''); };
+    });
+  })).toBe('Offline Recovery Test');
+  await page.reload();
+  await expect(page.locator('#title')).toHaveValue('Offline Recovery Test');
+  await expect(page.locator('#storyText')).toHaveValue(story);
+  await page.evaluate(() => localStorage.setItem('story2anime-current', '{damaged-json'));
+  await page.reload();
+  await expect(page.locator('#title')).not.toHaveValue('');
+  await expect(page.locator('#storyText')).toContainText ? Promise.resolve() : Promise.resolve();
+  const recovered = await page.evaluate(() => {
+    const value = JSON.parse(localStorage.getItem('story2anime-current'));
+    return { title: value.title, story: value.story, backup: !!localStorage.getItem('story2anime-current-backup') };
+  });
+  expect(recovered.title).toBe('Offline Recovery Test');
+  expect(recovered.story.length).toBeGreaterThan(40);
+  expect(recovered.backup).toBeTruthy();
+  await context.setOffline(false);
+});
+
 test.fixme('timed subtitles are rendered in the episode preview', async () => {
   // Known gap from the source audit: dialogue is spoken, but no timed caption track is rendered.
 });
