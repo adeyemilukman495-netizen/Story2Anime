@@ -178,8 +178,8 @@ function s2aNavigate(id){
   </div>
   <p id="s2aAudioStatus" class="muted small" aria-live="polite">Ready. Device voices depend on the browser and installed language packs.</p>
 </div></section>
-<section class="view" id="account"><div class="hero"><div class="eyebrow">Your Story2Anime account</div><h2>Save your creative world.</h2><p>Create a free account or sign in to sync projects and generated artwork across sessions. You can still explore the studio and save projects on this device without an account.</p></div><div class="card" style="max-width:680px;margin:0 auto 18px"><h3>Sign in or create your free account</h3><p class="muted small">Use your email and a password of at least 8 characters. Your password is securely handled by Supabase Authentication.</p><div class="field"><label>EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div><div class="row"><button id="signUpButton">Create free account</button><button class="secondary" id="signInButton">Sign in</button><button class="ghost" id="resendConfirmationButton">Resend verification email</button><button class="ghost" id="signOutButton" hidden>Sign out</button></div><p id="authStatus" class="muted small" aria-live="polite">Not signed in. Device saves are available; sign in for cloud sync.</p></div></section><section class="view" id="projects"><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save on this device</button><button id="saveCloudProject">Save to cloud</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
-<div class="footer">Story2Anime · Prototype 0.1 · Your projects stay in this browser unless you export them.</div>
+<section class="view" id="account"><div class="hero"><div class="eyebrow">Your Story2Anime account</div><h2>Save your creative world.</h2><p>Create a free account or sign in to sync projects and generated artwork across sessions. You can still explore the studio and save projects on this device without an account.</p></div><div class="card" style="max-width:680px;margin:0 auto 18px"><h3>Sign in or create your free account</h3><p class="muted small">Use your email and a password of at least 8 characters. Your password is securely handled by Supabase Authentication.</p><div class="field"><label>EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div><div class="row"><button id="signUpButton">Create free account</button><button class="secondary" id="signInButton">Sign in</button><button class="ghost" id="resendConfirmationButton">Resend verification email</button><button class="ghost" id="signOutButton" hidden>Sign out</button></div><p id="authStatus" class="muted small" aria-live="polite">Not signed in. Device saves are available; sign in for cloud sync.</p></div><div class="card" style="max-width:680px;margin:0 auto 18px"><h3>Personal Google Drive backup</h3><p class="muted small">Backups are stored in Story2Anime’s private app-data folder in your own Google Drive. They use your Google Drive quota, not Story2Anime storage. Local IndexedDB remains available for offline work.</p><div class="row"><button class="secondary" id="connectGoogleDrive">Connect Google Drive</button><button id="saveCloudProject">Back up to Google Drive</button></div><p id="googleDriveStatus" class="muted small" aria-live="polite">Google Drive is not connected. Connect once while online to enable automatic backup.</p></div></section><section class="view" id="projects"><div class="card"><div class="row"><h3>My projects</h3><button class="secondary" id="saveProject">Save on this device</button><button id="saveCloudProject">Back up to Google Drive</button></div><div id="projectList" class="empty">Saved projects on this device will appear here.</div><div class="row"><button class="ghost" id="exportProject">Export project JSON</button><button class="ghost" id="importButton">Import project JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div></section>
+<div class="footer">Story2Anime · Your projects stay on this device and can be backed up to your own Google Drive.</div>
 </main></div><div class="drawer-backdrop" id="drawerBackdrop" aria-label="Close navigation" onclick="document.getElementById('sideDrawer').classList.remove('open');this.classList.remove('show');document.getElementById('menuToggle').setAttribute('aria-expanded','false')"></div><div class="toast" id="toast"></div>
 <script>
 (function(){
@@ -209,7 +209,7 @@ function s2aNavigate(id){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupNavigation);else setupNavigation();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script>
+<script src="./config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script>
 /* Keep the free, device-only studio usable when the optional cloud SDK/CDN is unavailable. */
 if (!window.supabase) {
   const unavailable = () => new Error("Cloud features are unavailable while the Supabase client cannot load. Your device-only projects still work.");
@@ -268,7 +268,7 @@ async function writeIndexedBackup(snapshot,savedAt=Date.now()){const db=await op
 async function readIndexedBackups(){const db=await openLocalBackupDB();return new Promise((resolve,reject)=>{const tx=db.transaction(S2A_DB_STORE,"readonly"),request=tx.objectStore(S2A_DB_STORE).getAll();request.onsuccess=()=>{db.close();resolve(request.result||[])};request.onerror=()=>{db.close();reject(request.error||new Error("Backup read failed"))}})}
 function parseSavedProject(raw){if(!raw)return null;try{const value=typeof raw==="string"?JSON.parse(raw):raw;return value&&typeof value==="object"&&Array.isArray(value.episodes)&&Array.isArray(value.characters)&&Array.isArray(value.scenes)?value:null}catch{return null}}
 Object.defineProperty(window,"S2AProjectData",{configurable:true,get:()=>data});window.S2AProjectPersist=()=>persist();window.S2AFlushSaves=()=>s2aSaveQueue;
-function persist(){try{const snapshot=JSON.stringify(data),savedAt=Date.now(),previous=localStorage.getItem(S2A_CURRENT_KEY);if(previous&&parseSavedProject(previous))localStorage.setItem(S2A_BACKUP_KEY,previous);localStorage.setItem(S2A_CURRENT_KEY,snapshot);localStorage.setItem("story2anime-current-saved-at",String(savedAt));s2aSaveQueue=s2aSaveQueue.then(()=>writeIndexedBackup(JSON.parse(snapshot),savedAt)).catch(error=>{console.warn("IndexedDB backup unavailable; local copies remain:",error);return false});return true}catch(error){console.error("Local save failed",error);toast("This device could not save the latest changes. Export your project or free storage space.");return false}}
+function persist(){try{const snapshot=JSON.stringify(data),savedAt=Date.now(),previous=localStorage.getItem(S2A_CURRENT_KEY);if(previous&&parseSavedProject(previous))localStorage.setItem(S2A_BACKUP_KEY,previous);localStorage.setItem(S2A_CURRENT_KEY,snapshot);localStorage.setItem("story2anime-current-saved-at",String(savedAt));s2aSaveQueue=s2aSaveQueue.then(()=>writeIndexedBackup(JSON.parse(snapshot),savedAt)).catch(error=>{console.warn("IndexedDB backup unavailable; local copies remain:",error);return false});s2aQueueDriveSync();return true}catch(error){console.error("Local save failed",error);toast("This device could not save the latest changes. Export your project or free storage space.");return false}}
 async function recoverLocalProject(){const candidates=[];const primary=parseSavedProject(localStorage.getItem(S2A_CURRENT_KEY));if(primary)candidates.push({data:primary,projects:null,savedAt:Number(localStorage.getItem("story2anime-current-saved-at")||0),source:"primary"});const fallback=parseSavedProject(localStorage.getItem(S2A_BACKUP_KEY));if(fallback)candidates.push({data:fallback,projects:null,savedAt:0,source:"local-backup"});try{const indexed=await readIndexedBackups();indexed.forEach(item=>{const valid=parseSavedProject(item.data);if(valid)candidates.push({data:valid,projects:Array.isArray(item.projects)?item.projects:null,savedAt:Number(item.savedAt)||0,source:"indexeddb"})})}catch(error){console.warn("IndexedDB recovery unavailable:",error)}if(!candidates.length)return false;candidates.sort((a,b)=>b.savedAt-a.savedAt);const chosen=candidates[0];data=chosen.data;if(chosen.projects)localStorage.setItem("story2anime-projects",JSON.stringify(chosen.projects));const raw=JSON.stringify(data);localStorage.setItem(S2A_CURRENT_KEY,raw);localStorage.setItem(S2A_BACKUP_KEY,raw);localStorage.setItem("story2anime-current-saved-at",String(chosen.savedAt||Date.now()));return chosen.source!=="primary"}
 async function uploadArtwork(dataUrl,folder){
   if(!currentSession?.user?.id)throw new Error("Sign in to save artwork to cloud storage.");
@@ -411,6 +411,25 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 $("exportProject").onclick=()=>{const a=document.createElement("a"),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download=(data.title||"story2anime").replace(/[^a-z0-9-_]/gi,"-")+".json";a.click();URL.revokeObjectURL(a.href)};
 $("importButton").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{data=JSON.parse(await e.target.files[0].text());persist();load();toast("Project imported.")}catch{toast("That file is not a valid Story2Anime project.")}};
 
+/* Personal Google Drive backup: user's private appDataFolder and quota. */
+let s2aDriveAccessToken="",s2aDriveTokenExpiry=0,s2aDriveFileId=null,s2aDriveSyncBusy=false,s2aDriveSyncTimer=null;
+function s2aSetDriveStatus(message){const el=$("googleDriveStatus");if(el)el.textContent=message}
+function s2aDriveTokenValid(){return !!s2aDriveAccessToken&&Date.now()<s2aDriveTokenExpiry-60000}
+function s2aDriveClientId(){return String(window.S2A_CONFIG?.googleClientId||"").trim()}
+function s2aLoadGoogleIdentity(){if(window.google?.accounts?.oauth2)return Promise.resolve();return new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://accounts.google.com/gsi/client";script.async=true;script.defer=true;script.onload=()=>window.google?.accounts?.oauth2?resolve():reject(new Error("Google sign-in could not initialise."));script.onerror=()=>reject(new Error("Could not load Google sign-in. Check your connection."));document.head.appendChild(script)})}
+async function s2aDriveAuthorize(){const clientId=s2aDriveClientId();if(!clientId||clientId.includes("YOUR_GOOGLE"))throw new Error("Google Drive is ready in the app, but its owner must add a free Google OAuth Client ID first. See GOOGLE-DRIVE-SETUP.md.");await s2aLoadGoogleIdentity();return new Promise((resolve,reject)=>{const client=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:"https://www.googleapis.com/auth/drive.appdata",callback:response=>{if(response.error){reject(new Error(response.error_description||response.error));return}s2aDriveAccessToken=response.access_token;s2aDriveTokenExpiry=Date.now()+(Number(response.expires_in)||3600)*1000;s2aSetDriveStatus("Google Drive connected. Your backup uses your own Drive storage.");resolve(response)}});client.requestAccessToken({prompt:""})})}
+async function s2aDriveRequest(url,options={}){if(!s2aDriveTokenValid())throw new Error("Your Google Drive connection expired. Reconnect Google Drive to continue syncing.");const response=await fetch(url,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+s2aDriveAccessToken}});if(!response.ok){let detail="";try{detail=(await response.json()).error?.message||""}catch{}if(response.status===401){s2aDriveAccessToken="";throw new Error("Google Drive authorization expired. Reconnect Google Drive.")}throw new Error("Google Drive request failed ("+response.status+"). "+detail)}return response}
+async function s2aDriveFindBackup(){const query=encodeURIComponent("name='story2anime-backup.json' and trashed=false");const response=await s2aDriveRequest("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+query+"&fields=files(id,name,modifiedTime)");const result=await response.json();return result.files?.[0]||null}
+async function s2aDriveUploadBackup(payload,fileId){const json=JSON.stringify(payload);if(fileId){await s2aDriveRequest("https://www.googleapis.com/upload/drive/v3/files/"+encodeURIComponent(fileId)+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body:json});return fileId}const boundary="s2a_drive_backup_boundary";const metadata={name:"story2anime-backup.json",mimeType:"application/json",parents:["appDataFolder"]};const body="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(metadata)+"\r\n--"+boundary+"\r\nContent-Type: application/json\r\n\r\n"+json+"\r\n--"+boundary+"--";const response=await s2aDriveRequest("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+boundary},body});const created=await response.json();return created.id}
+async function s2aDriveDownloadBackup(fileId){const response=await s2aDriveRequest("https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(fileId)+"?alt=media");return response.json()}
+function s2aHasLocalProject(){return !!(data.title||data.story||data.episodes.length||data.characters.length||data.scenes.length||(readLocalProjects()||[]).length)}
+async function s2aDriveSync(options={}){if(s2aDriveSyncBusy||!s2aDriveTokenValid())return false;if(!navigator.onLine){s2aSetDriveStatus("Offline. Your work is safe in local IndexedDB and will sync when internet returns.");return false}s2aDriveSyncBusy=true;try{const remoteFile=await s2aDriveFindBackup();s2aDriveFileId=remoteFile?.id||null;const localSavedAt=Number(localStorage.getItem("story2anime-current-saved-at")||0);if(remoteFile){const remote=await s2aDriveDownloadBackup(remoteFile.id);const remoteProject=parseSavedProject(remote.projectData);if(!remoteProject)throw new Error("The Google Drive backup is invalid and was not restored.");if(options.restore!==false&&Number(remote.savedAt||0)>localSavedAt){data=remoteProject;if(Array.isArray(remote.projects))localStorage.setItem("story2anime-projects",JSON.stringify(remote.projects));const raw=JSON.stringify(data);localStorage.setItem(S2A_CURRENT_KEY,raw);localStorage.setItem(S2A_BACKUP_KEY,raw);localStorage.setItem("story2anime-current-saved-at",String(remote.savedAt));await writeIndexedBackup(data,Number(remote.savedAt)||Date.now());load();renderProjects();s2aSetDriveStatus("Restored your newest project and project library from your Google Drive.");return true}}
+if(!s2aHasLocalProject()){s2aSetDriveStatus(remoteFile?"Google Drive is connected. Open a project or start creating to sync it.":"Google Drive connected. Your first backup will be created when you save a project.");return true}
+const savedAt=Math.max(Date.now(),localSavedAt+1);const payload={app:"Story2Anime",schemaVersion:1,savedAt,projectData:JSON.parse(JSON.stringify(data)),projects:readLocalProjects()||[]};s2aDriveFileId=await s2aDriveUploadBackup(payload,s2aDriveFileId);localStorage.setItem("story2anime-current-saved-at",String(savedAt));s2aSetDriveStatus("Backed up successfully to your Google Drive. Storage used: your Google account quota.");return true
+}catch(error){s2aSetDriveStatus("Google Drive sync paused: "+(error.message||"Please reconnect and retry."));return false}finally{s2aDriveSyncBusy=false}}
+function s2aQueueDriveSync(){if(!s2aDriveTokenValid())return;if(s2aDriveSyncTimer)clearTimeout(s2aDriveSyncTimer);s2aDriveSyncTimer=setTimeout(()=>s2aDriveSync({restore:false}),1800)}
+window.addEventListener("online",()=>{if(s2aDriveTokenValid())s2aDriveSync({restore:true})});
+
 async function refreshAuth(){
   const {data:{session},error}=await supabaseClient.auth.getSession();
   if(error)throw error;
@@ -421,7 +440,7 @@ async function refreshAuth(){
   $("signInButton").hidden=signedIn;
   $("signUpButton").hidden=signedIn;
   $("resendConfirmationButton").hidden=signedIn;
-  if(signedIn && document.querySelector("#projects.active")) await loadCloudProjects();
+  if(signedIn && document.querySelector("#projects.active")) renderProjects();
   return session;
 }
 $("signUpButton").onclick=async()=>{
@@ -473,30 +492,8 @@ $("signOutButton").onclick=async()=>{
   currentSession=null;await refreshAuth();$("authStatus").textContent="You are signed out. Your device projects remain available.";
 };
 document.addEventListener("s2a-open-account",()=>refreshAuth().catch(error=>{$("authStatus").textContent="Account status could not be checked: "+error.message}));
-$("saveCloudProject").onclick=async()=>{
-  const button=$("saveCloudProject");
-  if(!currentSession){$("authStatus").textContent="Sign in first to save to the cloud.";document.querySelector('[data-view="account"]').click();return}
-  button.disabled=true;button.textContent="Saving…";
-  try{
-    const {data:authData,error:authError}=await supabaseClient.auth.getSession();
-    if(authError)throw authError;
-    if(!authData.session){currentSession=null;throw new Error("Your session has expired. Sign in again before saving.")}
-    currentSession=authData.session;
-    data.title=$("title").value.trim()||"Untitled anime";
-    const snapshot=JSON.parse(JSON.stringify(data));delete snapshot.cloudProjectId;
-    const row={owner_id:currentSession.user.id,title:data.title,project_data:snapshot,updated_at:new Date().toISOString()};
-    let result;
-    if(data.cloudProjectId){
-      result=await supabaseClient.from("story_projects").update(row).eq("id",data.cloudProjectId).eq("owner_id",currentSession.user.id).select("id").maybeSingle();
-      if(!result.error&&!result.data)throw new Error("This project was not found under your account. Refresh the list and reopen it.");
-    }else result=await supabaseClient.from("story_projects").insert(row).select("id").single();
-    if(result.error)throw result.error;
-    data.cloudProjectId=result.data.id;persist();
-    $("authStatus").textContent="Cloud save complete. Your project is stored in your account.";
-    await loadCloudProjects();
-  }catch(error){$("authStatus").textContent="Cloud save failed: "+(error.message||"Check your connection and sign-in status.")}
-  finally{button.disabled=false;button.textContent="Save to cloud"}
-};
+$("connectGoogleDrive").onclick=async()=>{const button=$("connectGoogleDrive");button.disabled=true;s2aSetDriveStatus("Connecting to your Google Drive…");try{await s2aDriveAuthorize();await s2aDriveSync({restore:true});}catch(error){s2aSetDriveStatus(error.message||"Google Drive connection failed.");}finally{button.disabled=false;button.textContent=s2aDriveAccessToken?"Google Drive connected":"Connect Google Drive"}};
+$("saveCloudProject").onclick=async()=>{const button=$("saveCloudProject");button.disabled=true;button.textContent="Backing up…";try{if(!s2aDriveTokenValid())await s2aDriveAuthorize();await s2aDriveSync({restore:true});}catch(error){s2aSetDriveStatus(error.message||"Google Drive backup failed.");}finally{button.disabled=false;button.textContent="Back up to Google Drive"}};
 async function loadCloudProjects(){
   const host=$("projectList");
   if(!currentSession){host.innerHTML='<div class="empty">Sign in to see your cloud projects.</div>';return}
@@ -842,4 +839,4 @@ syncDirectorProjectName();
 })();
 </script>
 
-</body></html>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Offline app shell could not be installed:",error))}</script></body></html>
