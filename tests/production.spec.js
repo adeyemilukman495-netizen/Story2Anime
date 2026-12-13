@@ -99,6 +99,7 @@ test('device project save and JSON export work', async ({ page }) => {
 
 
 test('offline project survives reload and can recover from a damaged primary copy', async ({ page, context }) => {
+  await page.evaluate(async () => { if ('serviceWorker' in navigator) await navigator.serviceWorker.ready; });
   await context.setOffline(true);
   const story = 'An apprentice discovers a forgotten sky kingdom. A storm awakens the ancient guardians. The apprentice protects the floating city.';
   await page.locator('#title').fill('Offline Recovery Test');
@@ -116,11 +117,11 @@ test('offline project survives reload and can recover from a damaged primary cop
       request.onerror = () => { db.close(); resolve(''); };
     });
   })).toBe(story);
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#title')).toHaveValue('Offline Recovery Test');
   await expect(page.locator('#storyText')).toHaveValue(story);
   await page.evaluate(() => localStorage.setItem('story2anime-current', '{damaged-json'));
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#title')).not.toHaveValue('');
   const recovered = await page.evaluate(() => {
     const value = JSON.parse(localStorage.getItem('story2anime-current'));
@@ -151,6 +152,7 @@ async function seedExportableEpisode(page) {
 
 test('episode subtitles export as timed SRT captions', async ({ page }) => {
   await seedExportableEpisode(page);
+  await openStage(page, 'preview');
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#exportEpisodeSubtitles').click();
   const download = await downloadPromise;
@@ -159,6 +161,7 @@ test('episode subtitles export as timed SRT captions', async ({ page }) => {
 
 test('approved storyboard scenes export as a playable WebM video', async ({ page }) => {
   await seedExportableEpisode(page);
+  await openStage(page, 'preview');
   const downloadPromise = page.waitForEvent('download', { timeout: 15000 });
   await page.locator('#exportEpisodeVideo').click();
   const download = await downloadPromise;
