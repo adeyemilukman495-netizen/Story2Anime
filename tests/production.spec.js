@@ -25,6 +25,15 @@ test('diagnostic: app initialises core controls', async ({ page }) => {
   expect(state.saveProject).toBe('function');
 });
 
+
+test('Google Drive backup targets the user-owned Drive quota', async ({ page }) => {
+  await openStage(page, 'account');
+  await expect(page.locator('#account')).toContainText('your own Google Drive');
+  await expect(page.locator('#account')).toContainText('your Google Drive quota');
+  await page.locator('#connectGoogleDrive').click();
+  await expect(page.locator('#googleDriveStatus')).toContainText('owner must add a free Google OAuth Client ID');
+});
+
 test('all production workspaces open from the navigation', async ({ page }) => {
   for (const stage of ['story', 'episodes', 'characters', 'board', 'preview', 'projects', 'account']) {
     await openStage(page, stage);
@@ -100,6 +109,7 @@ test('device project save and JSON export work', async ({ page }) => {
 
 test('offline project survives reload and can recover from a damaged primary copy', async ({ page, context }) => {
   await page.evaluate(async () => { if ('serviceWorker' in navigator) await navigator.serviceWorker.ready; });
+  await page.waitForFunction(() => !("serviceWorker" in navigator) || !!navigator.serviceWorker.controller);
   await context.setOffline(true);
   const story = 'An apprentice discovers a forgotten sky kingdom. A storm awakens the ancient guardians. The apprentice protects the floating city.';
   await page.locator('#title').fill('Offline Recovery Test');
